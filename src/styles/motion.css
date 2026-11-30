@@ -7,7 +7,11 @@
     transform: translate3d(0, 14px, 0);
     transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
+  }
+
+  /* Once revealed, stop promoting the layer: a promoted layer drops backdrop-filter */
+  [data-reveal].is-revealed {
+    will-change: auto;
   }
 
   [data-reveal].is-revealed {
@@ -141,7 +145,6 @@
     border-radius: var(--r-md);
     text-decoration: none;
     overflow: hidden;
-    isolation: isolate;
     transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
       border-color var(--dur-2) var(--ease-out);
   }

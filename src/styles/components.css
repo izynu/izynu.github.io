@@ -51,8 +51,8 @@
     --btn-fg: var(--ink);
     border-color: var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen);
-    backdrop-filter: blur(12px) saturate(1.25);
     -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    backdrop-filter: blur(12px) saturate(1.25);
   }
 
   .btn--ghost:hover {
@@ -104,8 +104,8 @@
   .glass {
     position: relative;
     background: linear-gradient(180deg, var(--glass-bg-soft), var(--glass-bg));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-glass);
     border-radius: var(--r-lg);
@@ -133,8 +133,8 @@
     position: relative;
     border-radius: var(--r-lg);
     background: linear-gradient(168deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 42%, rgba(0, 0, 0, 0.12));
-    backdrop-filter: blur(16px) saturate(1.35);
     -webkit-backdrop-filter: blur(16px) saturate(1.35);
+    backdrop-filter: blur(16px) saturate(1.35);
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 24px 60px -30px rgba(0, 0, 0, 0.9);
   }
@@ -201,8 +201,8 @@
     flex-direction: column;
     padding: var(--s-5);
     background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
-    backdrop-filter: blur(14px) saturate(1.3);
     -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen);
     border-radius: var(--r-lg);
