@@ -1,0 +1,655 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { projects, featuredProjects } from '@/data/projects';
+import { socials, site } from '@/data/site';
+
+const total = projects.length;
+
+const principles = [
+  {
+    n: '01',
+    title: 'Facts come from the source.',
+    body: 'Every count, version and licence on this site is taken from a repository README, a data file or a changelog. If a number cannot be traced to something public, it does not appear.',
+  },
+  {
+    n: '02',
+    title: 'Limits are stated next to the feature.',
+    body: 'Where a project has a non-goal, an unverified value or a caveat, the page says so in the same breath as the feature. Users find out before they rely on it, not after.',
+  },
+  {
+    n: '03',
+    title: 'Accessibility is a requirement, not a pass.',
+    body: 'Contrast, keyboard paths and reduced motion are part of the build, not a later audit. Ochrelle and Weftline carry WCAG 2.2 AA guardrails because a design rule that excludes people is a broken rule.',
+  },
+  {
+    n: '04',
+    title: 'Ship the documentation with the code.',
+    body: 'A repository without a README, an install path and a stated licence is unfinished. The documentation is part of the deliverable, not an afterthought once the code works.',
+  },
+];
+
+const stack = [
+  {
+    group: 'Languages',
+    items: ['TypeScript', 'Python', 'Shell', 'PowerShell', 'C#', 'PHP', 'HTML and CSS'],
+  },
+  {
+    group: 'Frontend',
+    items: ['Astro', 'Next.js', 'the browser platform', 'static site generation'],
+  },
+  {
+    group: 'Agent tooling',
+    items: ['Claude Code', 'Agent Skills', 'MCP', 'multi-agent workflows'],
+  },
+  {
+    group: 'Packaging',
+    items: ['Windows executables', 'NSIS installers', 'PyPI', 'single-file releases'],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Zynu',
+    url: `${site.url}/about/`,
+    description: 'Who Zynu is, what they build, how they work and what they study.',
+    mainEntity: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    alternateName: site.handle,
+    url: site.url,
+    description:
+      'Developer building open-source tools for research, design and the web, and a BBA Entrepreneurship student.',
+    knowsAbout: [
+      'Software development',
+      'Open-source software',
+      'AI agent skills',
+      'Design systems',
+      'Colour and typography',
+      'Web accessibility',
+      'Browser security reconnaissance',
+      'Entrepreneurship',
+    ],
+    sameAs: socials.map((s) => s.href),
+  },
+];
+---
+
+<Layout
+  image="/og/about.png"
+  title="About"
+  description="Zynu is a developer in India who builds open-source tools for research, design and the web, and studies for a BBA in Entrepreneurship."
+  type="profile"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-enter>About</span>
+      <h1 data-enter style="--enter-delay: 1">I build tools that show their work.</h1>
+      <p class="page-head__lede" data-enter style="--enter-delay: 2">
+        A developer in India, working in public. I make open-source software that keeps its evidence
+        close, and I study business through a BBA specialising in Entrepreneurship.
+      </p>
+    </div>
+  </header>
+
+  <section class="container section" id="short-version">
+    <div class="split">
+      <div class="split__label">
+        <span class="eyebrow">The short version</span>
+      </div>
+      <div class="prose split__body">
+        <p>
+          Most of what I build starts from one frustration: software that states a result and leaves
+          you no way to check it. A research report with no traceable sources. A colour suggestion
+          with no contrast figure. A font shortlist that does not say where the licence information
+          came from. Each of those can be fixed by keeping the evidence beside the answer, and that
+          idea runs through the projects here.
+        </p>
+        <p>
+          Arguo is a research toolkit that assembles a ledger of sources, passages and claims, then
+          audits its own citations before it writes a report. Ocellus is a website audit console that
+          refuses to invent a value a public record did not return; a check that cannot run is
+          removed from the score rather than counted as a pass. Chromary and Fontlore turn colour and
+          typography into data with URLs attached, so a design decision can be inspected instead of
+          argued over. Across {total} public repositories, the common thread is the same: the claim
+          and the thing that supports it travel together.
+        </p>
+        <p>
+          Alongside the code, I am studying for a BBA with a specialisation in Entrepreneurship. The
+          course work is about how ventures are found, validated and run: opportunity, business
+          models, go-to-market, operations and strategy. I take that seriously because building
+          software raises the same questions a business does. Who is this actually for? What does it
+          cost to run? What is the smallest version worth shipping? A project that ignores those
+          questions is a hobby; a project that answers them is something another person can rely on.
+        </p>
+        <p>
+          The two halves feed each other. The business course makes me ask whether a tool should
+          exist and who will use it. The engineering makes me ask whether a business claim can be
+          tested. I try to answer both in public, with the repository and the changelog as the record.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how-i-work">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__titles">
+          <span class="eyebrow">How I work</span>
+          <h2>Four rules I keep</h2>
+        </div>
+        <p class="how__note">
+          These apply to the software and to this site. Where a rule is broken, the page says so.
+        </p>
+      </div>
+
+      <ol class="principles">
+        {
+          principles.map((p) => (
+            <li class="principles__item glass-card" data-reveal>
+              <span class="principles__n mono">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section stack-section">
+    <div class="sec-head">
+      <div class="sec-head__titles">
+        <span class="eyebrow">Tools</span>
+        <h2>What I work with</h2>
+      </div>
+      <p class="stack__note">
+        Listed by what actually appears in the repositories, not by what is fashionable.
+      </p>
+    </div>
+
+    <div class="stack-panel glass">
+      <dl class="stack">
+        {
+          stack.map((row) => (
+            <div class="stack__row" data-reveal>
+              <dt>{row.group}</dt>
+              <dd>
+                {row.items.map((item, i) => (
+                  <>
+                    <span>{item}</span>
+                    {i < row.items.length - 1 && <span class="stack__sep" aria-hidden="true"> / </span>}
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section selected">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__titles">
+          <span class="eyebrow">Selected work</span>
+          <h2>Four projects to start with</h2>
+        </div>
+        <a class="link" href="/projects/">All {total} projects <Icon name="arrow-right" size={13} /></a>
+      </div>
+
+      <ul class="work">
+        {
+          featuredProjects.slice(0, 4).map((p) => (
+            <li data-reveal>
+              <a class="work__row" href={`/projects/${p.slug}/`}>
+                <span class="work__name">{p.name}</span>
+                <span class="work__tag">{p.tagline}</span>
+                <span class="work__meta mono">
+                  {p.discipline} / {p.license}
+                </span>
+                <Icon name="arrow-up-right" size={15} class="work__arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section crossref">
+    <div class="crossref__grid">
+      <a class="crossref__card glass-card" href="/entrepreneurship/" data-reveal>
+        <span class="eyebrow">Next</span>
+        <h2>The business side</h2>
+        <p>
+          Why a developer studies Entrepreneurship, what the course covers, and where business
+          thinking shows up in the projects.
+        </p>
+        <span class="link">Read about the BBA <Icon name="arrow-right" size={13} /></span>
+      </a>
+      <a class="crossref__card glass-card" href="/projects/" data-reveal style="--reveal-delay: 90ms">
+        <span class="eyebrow">Work</span>
+        <h2>Every project</h2>
+        <p>
+          {total} repositories grouped by discipline, each with documentation, a licence and an
+          honest set of limits.
+        </p>
+        <span class="link">Browse the projects <Icon name="arrow-right" size={13} /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section elsewhere">
+    <div class="container elsewhere__inner" data-reveal>
+      <div>
+        <span class="eyebrow">Elsewhere</span>
+        <h2 class="elsewhere__title">Find me on these networks.</h2>
+        <p class="elsewhere__body">
+          GitHub is the best place to reach me about a project. Open an issue and include what you
+          saw; a correction with evidence gets handled first.
+        </p>
+      </div>
+      <ul class="socials">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener">
+                <Icon name={s.icon} size={16} />
+                <span class="socials__name">{s.name}</span>
+                <span class="socials__handle mono">{s.handle}</span>
+                <Icon name="arrow-up-right" size={13} class="socials__arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-top: var(--s-4);
+  }
+
+  .page-head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 52ch;
+    margin-top: var(--s-4);
+    letter-spacing: -0.006em;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .split__label {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+
+  .split__body p:first-child {
+    margin-top: 0;
+    font-size: var(--step-2);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .split__body :global(p:first-child::first-letter) {
+    initial-letter: 2;
+    font-family: var(--font-display);
+    color: var(--accent);
+    padding-right: 0.08em;
+  }
+
+  @supports not (initial-letter: 2) {
+    .split__body :global(p:first-child::first-letter) {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 2.9em;
+      line-height: 0.82;
+      color: var(--accent);
+      padding-right: 0.06em;
+      padding-top: 0.06em;
+    }
+  }
+
+  .how {
+    background: var(--paper-sunk);
+    border-block: 1px solid var(--border);
+  }
+
+  .how__note,
+  .stack__note {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    max-width: 28ch;
+    text-align: right;
+  }
+
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+
+  .principles__item {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding: var(--s-6) var(--s-5);
+  }
+
+  .principles__n {
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .principles__item h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    max-width: 22ch;
+  }
+
+  .principles__item p {
+    font-size: var(--step--1);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 42ch;
+  }
+
+  .stack-panel {
+    padding: var(--s-2) var(--s-5);
+  }
+
+  .stack {
+    margin: 0;
+  }
+
+  .stack__row {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--s-5);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stack__row:last-child {
+    border-bottom: 0;
+  }
+
+  .stack__row dt {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-top: 0.2rem;
+  }
+
+  .stack__row dd {
+    margin: 0;
+    font-size: var(--step-0);
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .stack__sep {
+    color: var(--ink-3);
+    opacity: 0.7;
+  }
+
+  .work {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .work li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work__row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+  }
+
+  .work__row:hover {
+    padding-left: 0.75rem;
+    background: linear-gradient(90deg, var(--glass-bg-soft), transparent 70%);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .work__name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  .work__tag {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.5;
+    padding-right: var(--s-4);
+  }
+
+  .work__meta {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .work__arrow {
+    color: var(--ink-3);
+    transition: transform var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+
+  .work__row:hover .work__arrow {
+    transform: translate(2px, -2px);
+    color: var(--accent);
+  }
+
+  .crossref__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-5);
+  }
+
+  .crossref__card {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-6);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+
+  .crossref__card:hover {
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 30px 70px -34px rgba(0, 0, 0, 0.95);
+    transform: translateY(-2px);
+  }
+
+  .crossref__card h2 {
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+
+  .crossref__card p {
+    font-size: var(--step--1);
+    line-height: 1.6;
+    color: var(--ink-3);
+    max-width: 40ch;
+  }
+
+  .elsewhere {
+    border-top: 1px solid var(--border);
+  }
+
+  .elsewhere__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .elsewhere__title {
+    font-size: var(--step-3);
+    font-weight: 400;
+    margin-block: var(--s-3);
+    max-width: 18ch;
+  }
+
+  .elsewhere__body {
+    font-size: var(--step-0);
+    color: var(--ink-2);
+    line-height: 1.65;
+    max-width: 40ch;
+  }
+
+  .socials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .socials li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .socials a {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+    padding: 0.95rem 0.25rem;
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: color var(--dur-1) var(--ease-out), padding-left var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out);
+  }
+
+  .socials a:hover {
+    color: var(--ink);
+    padding-left: 0.7rem;
+    background: linear-gradient(90deg, var(--glass-bg-soft), transparent 70%);
+  }
+
+  .socials__name {
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .socials__handle {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+  }
+
+  .socials__arrow {
+    color: var(--ink-3);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .socials a:hover .socials__arrow {
+    transform: translate(2px, -2px);
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .split__label {
+      position: static;
+    }
+    .principles {
+      grid-template-columns: 1fr;
+    }
+    .crossref__grid,
+    .elsewhere__inner {
+      grid-template-columns: 1fr;
+    }
+    .how__note,
+    .stack__note {
+      text-align: left;
+    }
+    .stack__row {
+      grid-template-columns: 1fr;
+      gap: var(--s-2);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .work__row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'name arrow'
+        'tag tag'
+        'meta meta';
+      row-gap: 0.35rem;
+      align-items: center;
+    }
+    .work__name {
+      grid-area: name;
+    }
+    .work__arrow {
+      grid-area: arrow;
+    }
+    .work__tag {
+      grid-area: tag;
+      padding-right: 0;
+    }
+    .work__meta {
+      grid-area: meta;
+    }
+    .socials a {
+      grid-template-columns: auto 1fr auto;
+    }
+    .socials__handle {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,527 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { projects } from '@/data/projects';
+import { site } from '@/data/site';
+
+const modules = [
+  {
+    n: '01',
+    title: 'Opportunity and validation',
+    body: 'Finding a problem worth solving and testing it before building. In software this is the difference between a tool someone asked for and a tool that was interesting to make.',
+  },
+  {
+    n: '02',
+    title: 'Business models and unit economics',
+    body: 'How a product creates and captures value, and what each user or sale costs to serve. A free tool still has hosting, maintenance and attention costs, and the model has to account for them.',
+  },
+  {
+    n: '03',
+    title: 'Marketing and go-to-market',
+    body: 'How the right people find the product and understand it quickly. Clear positioning, honest copy and reachable documentation do this work before anyone installs anything.',
+  },
+  {
+    n: '04',
+    title: 'Operations and process',
+    body: 'How work gets repeated reliably. For a software project that means build pipelines, release checklists, changelogs and the discipline of doing the same thing the same way twice.',
+  },
+  {
+    n: '05',
+    title: 'Finance and funding',
+    body: 'Where money comes from, where it goes and how to plan for both. It is the same arithmetic behind deciding whether a project can be maintained for another year.',
+  },
+  {
+    n: '06',
+    title: 'Strategy and positioning',
+    body: 'Choosing what to be good at and what to decline. A project that does one narrow thing well is a strategy; a project that tries to do everything is usually a plan to do nothing.',
+  },
+  {
+    n: '07',
+    title: 'Leadership and team',
+    body: 'Getting work done through other people with clarity and trust. In open source that shows up as how issues are answered, how contributions are reviewed and how expectations are set.',
+  },
+];
+
+const connections = [
+  {
+    project: 'Arvona',
+    slug: 'arvona',
+    heading: 'Curation as positioning',
+    body: 'Arvona lists free resources only after a person has opened each one and dated it. The rule is no ads and no trackers, and the directory says so on the front page. That is a positioning decision as much as a technical one: the product is not the list, it is the standard for what gets on the list.',
+  },
+  {
+    project: 'Ochrelle',
+    slug: 'ochrelle',
+    heading: 'Releases and changelogs',
+    body: 'Ochrelle ships numbered versions with a changelog and a validation step that runs on every change. Versioning a product and recording what changed is ordinary product discipline, and it is what lets a user decide whether to update.',
+  },
+  {
+    project: 'Arguo',
+    slug: 'arguo',
+    heading: 'A verdict that protects the user',
+    body: 'Arguo treats "the evidence was not sufficient" as a valid final answer rather than a failure. That is an integrity constraint, and it is also a product promise: the tool will not hand over a confident answer it cannot support, because a wrong answer costs the user more than no answer.',
+  },
+  {
+    project: 'Fontlore',
+    slug: 'fontlore',
+    heading: 'Null over a guess',
+    body: 'Fontlore stores a value as null when it could not verify it, instead of filling the gap with a plausible number. For a user choosing a font, a blank field is a prompt to check; a wrong figure is a decision made on a false premise.',
+  },
+];
+
+const questions = [
+  'How a product earns trust before it has users',
+  'The real cost of maintaining free and open-source software',
+  'When a narrow tool beats a platform',
+  'How pricing changes what a product is willing to do',
+  'What a changelog tells a customer about a company',
+  'Why so many good tools fail at distribution rather than at building',
+];
+
+const total = projects.length;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Entrepreneurship, Zynu',
+    url: `${site.url}/entrepreneurship/`,
+    description:
+      'A BBA specialisation in Entrepreneurship, and how business thinking shows up in the design and maintenance of open-source software.',
+    about: { '@type': 'Thing', name: 'Entrepreneurship education' },
+    mentions: [
+      { '@type': 'EducationalOccupationalProgram', name: 'BBA in Entrepreneurship' },
+      { '@id': `${site.url}/#person` },
+    ],
+  },
+];
+---
+
+<Layout
+  image="/og/entrepreneurship.png"
+  title="Entrepreneurship"
+  description="How Zynu's BBA specialisation in Entrepreneurship connects to building open-source software: validation, positioning, pricing and product discipline."
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-enter>Entrepreneurship</span>
+      <h1 data-enter style="--enter-delay: 1">Business, learned next to the code.</h1>
+      <p class="page-head__lede" data-enter style="--enter-delay: 2">
+        I am studying for a BBA with a specialisation in Entrepreneurship. This page is about that
+        course and the way it shapes how I choose, build and explain software. It is not a record of
+        business results; it is a record of what I am learning and where it shows up.
+      </p>
+      <div class="page-head__note" data-enter style="--enter-delay: 3">
+        <span class="tag tag--accent">Academic specialisation</span>
+        <span class="page-head__note-text">No business results are claimed anywhere on this page.</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="container section" id="why">
+    <div class="split">
+      <div class="split__label">
+        <span class="eyebrow">Why business, next to software</span>
+      </div>
+      <div class="prose split__body">
+        <p>
+          Building software repeatedly raises the same questions a venture does, and it raises them
+          whether or not you have been taught to ask. Who is this for? What does it cost to run, in
+          hosting, maintenance and attention? What happens when it is wrong, and who pays for that?
+          What is the smallest version worth shipping, and what should wait?
+        </p>
+        <p>
+          For a long time I answered those questions by instinct. The instinct is not useless, but it
+          is not a method either. It is easy to build the thing that is interesting to build and hard
+          to notice that nobody needed it; easy to add a feature and hard to decide which features
+          should be removed. A BBA in Entrepreneurship gives those questions a vocabulary and a set
+          of frameworks: opportunity recognition, validation, unit economics, positioning, the shape
+          of a go-to-market plan. The course does not make the answers automatic, but it makes the
+          questions unavoidable.
+        </p>
+        <p>
+          That is the reason the two halves sit together on this site. Most of the projects here are
+          free and open source, so they are not businesses in the revenue sense. They are still
+          products, with users, costs, maintenance obligations and a decision about what they are
+          for. A tool that is honest about its limits, documented for someone who has never seen it
+          before, and narrow enough to stay maintained is a better product than a broader one that
+          nobody can keep running. Knowing that is engineering. Knowing to ask it is business.
+        </p>
+        <p>
+          The practical result is a habit I try to apply before writing code: name the person, name
+          the problem, name the smallest thing that solves it, and name what it will cost to keep
+          alive. If I cannot answer those four, the project is not ready to start, no matter how good
+          the idea looks in a document.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section modules">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__titles">
+          <span class="eyebrow">The course</span>
+          <h2>What the specialisation covers</h2>
+        </div>
+        <p class="modules__note">
+          Areas of study, not claims about grades or completion. Each one links to something in the
+          work.
+        </p>
+      </div>
+
+      <ol class="module-grid">
+        {
+          modules.map((m) => (
+            <li class="module glass-card" data-reveal>
+              <span class="module__n mono">{m.n}</span>
+              <h3>{m.title}</h3>
+              <p>{m.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="sec-head">
+      <div class="sec-head__titles">
+        <span class="eyebrow">In practice</span>
+        <h2>Where it shows up in the work</h2>
+      </div>
+      <p class="modules__note">
+        Four observations about existing projects. They are design decisions, not business results.
+      </p>
+    </div>
+
+    <div class="connections">
+      {
+        connections.map((c, i) => (
+          <article class="connection" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <div class="connection__head">
+              <a class="connection__project" href={`/projects/${c.slug}/`}>
+                {c.project}
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+              <h3>{c.heading}</h3>
+            </div>
+            <p>{c.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section questions">
+    <div class="container questions__inner">
+      <div class="questions__head">
+        <span class="eyebrow">Currently studying</span>
+        <h2>Questions I am working through</h2>
+        <p>
+          These are open questions, not conclusions. They come from course readings and from
+          watching the projects meet real users.
+        </p>
+      </div>
+      <ol class="questions__list">
+        {
+          questions.map((q, i) => (
+            <li>
+              <span class="questions__n mono">{String(i + 1).padStart(2, '0')}</span>
+              <span>{q}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section closing">
+    <div class="closing__inner glass" data-reveal>
+      <span class="eyebrow">Next</span>
+      <h2 class="closing__title">The work is the other half of the argument.</h2>
+      <p class="closing__body">
+        If you want to see how the business questions above turn into actual software, the projects
+        are the place to look. Each page states what the project does, what it does not do, and where
+        its facts come from. If you want to talk about any of it, an issue on GitHub is the quickest
+        way to reach me.
+      </p>
+      <div class="closing__actions">
+        <a class="btn" href="/projects/">
+          Browse {total} projects
+          <Icon name="arrow-right" size={15} data-arrow />
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/izynu/issues" rel="noopener">Open an issue</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    margin-top: var(--s-4);
+  }
+
+  .page-head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 54ch;
+    margin-top: var(--s-4);
+    letter-spacing: -0.006em;
+  }
+
+  .page-head__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border);
+  }
+
+  .page-head__note-text {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .split__label {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+
+  .split__body p:first-child {
+    margin-top: 0;
+    font-size: var(--step-2);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .modules {
+    background: var(--paper-sunk);
+    border-block: 1px solid var(--border);
+  }
+
+  .modules__note {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    max-width: 30ch;
+    text-align: right;
+  }
+
+  .module-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--s-4);
+  }
+
+  .module {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding: var(--s-5);
+  }
+
+  .module__n {
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .module h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    max-width: 20ch;
+  }
+
+  .module p {
+    font-size: var(--step--1);
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  .connections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+
+  .connection {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  :root[data-theme='light'] .connection {
+    background: var(--glass-bg-soft);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .connection__head {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .connection__project {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .connection__project:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .connection h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .connection p {
+    font-size: var(--step-0);
+    line-height: 1.66;
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+
+  .questions__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .questions__head {
+    display: grid;
+    gap: var(--s-3);
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .questions__head h2 {
+    font-size: var(--step-3);
+    font-weight: 400;
+  }
+
+  .questions__head p {
+    font-size: var(--step--1);
+    line-height: 1.65;
+    color: var(--ink-3);
+    max-width: 34ch;
+  }
+
+  .questions__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .questions__list li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .questions__n {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+  }
+
+  .closing {
+    border-top: 1px solid var(--border);
+  }
+
+  .closing__inner {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 48rem;
+    padding: var(--s-7) var(--s-6);
+  }
+
+  .closing__title {
+    font-size: var(--step-3);
+    font-weight: 400;
+    max-width: 22ch;
+  }
+
+  .closing__body {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 54ch;
+  }
+
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-2);
+  }
+
+  @media (max-width: 900px) {
+    .split,
+    .questions__inner {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .split__label,
+    .questions__head {
+      position: static;
+    }
+    .modules__note {
+      text-align: left;
+    }
+    .connections {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

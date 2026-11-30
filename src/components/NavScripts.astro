@@ -1,0 +1,65 @@
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    toggle?.setAttribute('aria-pressed', String(dark));
+    toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    document
+      .querySelector('meta[data-theme-color]')
+      ?.setAttribute('content', dark ? '#0b0c0e' : '#f4f1ec');
+  };
+  sync();
+
+  toggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('zynu-theme', next);
+    } catch {
+      /* storage may be unavailable; the choice still applies for this page */
+    }
+    sync();
+  });
+
+  const burger = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const openIcon = burger?.querySelector('[data-icon-open]');
+  const closeIcon = burger?.querySelector('[data-icon-close]');
+
+  const setMenu = (open: boolean) => {
+    if (!menu || !burger) return;
+    if (open) menu.hidden = false;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (openIcon) openIcon.toggleAttribute('hidden', open);
+    if (closeIcon) closeIcon.toggleAttribute('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    requestAnimationFrame(() => menu.setAttribute('data-open', String(open)));
+    if (!open) {
+      setTimeout(() => {
+        menu.hidden = true;
+      }, 200);
+    }
+  };
+
+  burger?.addEventListener('click', () => {
+    setMenu(burger.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.dataset.open === 'true') {
+      setMenu(false);
+      burger?.focus();
+    }
+  });
+
+  matchMedia('(min-width: 880px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    document.body.style.overflow = '';
+  });
+</script>

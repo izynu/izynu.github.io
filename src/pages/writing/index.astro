@@ -1,0 +1,287 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Zynu, Writing',
+  url: 'https://izynu.github.io/writing/',
+  description: 'Notes on decisions made while building open-source tools.',
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    datePublished: iso(p.data.date),
+    url: `https://izynu.github.io/writing/${p.id}/`,
+  })),
+};
+---
+
+<Layout
+  image="/og/writing.png"
+  title="Writing"
+  description="Notes on evidence, design data and business thinking, written while building open-source tools."
+  jsonLd={jsonLd}
+>
+  <header class="head">
+    <div class="container">
+      <span class="eyebrow" data-enter>Writing</span>
+      <h1 data-enter style="--enter-delay: 1">Notes from inside the build.</h1>
+      <div class="head__row" data-enter style="--enter-delay: 2">
+        <p class="head__lede">
+          Short essays about decisions I made while building these projects. Each one starts from
+          something concrete in a repository and works out what it means. Where I got a trade-off
+          wrong, the essay says so.
+        </p>
+        <p class="head__count mono">{posts.length} entries</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container list">
+    <div class="list__panel glass">
+      {
+        posts.map((post, i) => (
+          <article class="row" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <a class="row__link" href={`/writing/${post.id}/`}>
+              <div class="row__meta">
+                <time class="mono row__date" datetime={iso(post.data.date)}>
+                  {fmt(post.data.date)}
+                </time>
+                <span class="row__topic">{post.data.topic}</span>
+              </div>
+              <div class="row__body">
+                <h2 class="row__title">{post.data.title}</h2>
+                <p class="row__desc">{post.data.description}</p>
+              </div>
+              <div class="row__foot">
+                <span class="row__read mono">{post.data.readingTime}</span>
+                <Icon name="arrow-right" size={15} class="row__arrow" />
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container cta">
+    <p>
+      Longer discussions happen in project issues. If something here is wrong, open an issue on the
+      repository and it will be corrected.
+    </p>
+    <a class="link" href="https://github.com/izynu?tab=repositories" rel="noopener">
+      Browse the repositories <Icon name="external" size={13} />
+    </a>
+  </div>
+</Layout>
+
+<style>
+  .head {
+    position: relative;
+    padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-7);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .head::before {
+    content: '';
+    position: absolute;
+    top: -14rem;
+    right: -6rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--ambient-ochre), transparent 66%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .head h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-top: var(--s-4);
+  }
+
+  .head__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-5);
+    margin-top: var(--s-5);
+  }
+
+  .head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .head__count {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .list {
+    margin-top: var(--s-7);
+  }
+
+  .list__panel {
+    padding-inline: var(--s-5);
+  }
+
+  .row {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .row:last-child {
+    border-bottom: 0;
+  }
+
+  .row__link {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: var(--s-5);
+    align-items: start;
+    padding-block: var(--s-6);
+    padding-inline: 0;
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left var(--dur-2) var(--ease-out);
+  }
+
+  .row__link:hover {
+    padding-left: 0.6rem;
+  }
+
+  .row__meta {
+    display: grid;
+    gap: var(--s-2);
+    padding-top: 0.35rem;
+  }
+
+  .row__date {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+
+  .row__topic {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .row__body {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 46rem;
+  }
+
+  .row__title {
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    transition: color var(--dur-2) var(--ease-out);
+  }
+
+  .row__link:hover .row__title {
+    color: var(--accent);
+  }
+
+  .row__link:hover .row__body {
+    text-shadow: 0 0 30px rgba(224, 164, 106, 0.12);
+  }
+
+  .row__desc {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .row__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    padding-top: 0.4rem;
+  }
+
+  .row__read {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .row__arrow {
+    color: var(--ink-3);
+    transition: transform var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+
+  .row__link:hover .row__arrow {
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+
+  .cta {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-8);
+    max-width: 46rem;
+  }
+
+  .cta p {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .list__panel {
+      padding-inline: var(--s-4);
+    }
+    .head__row {
+      grid-template-columns: 1fr;
+    }
+    .row__link {
+      grid-template-columns: 1fr;
+      gap: var(--s-3);
+    }
+    .row__meta {
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: var(--s-3);
+      padding-top: 0;
+    }
+    .row__foot {
+      padding-top: 0;
+      justify-content: space-between;
+    }
+  }
+</style>

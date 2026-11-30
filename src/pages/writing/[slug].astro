@@ -1,0 +1,326 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'writing'> };
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const slugFor = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const projectHref = post.data.project ? `/projects/${slugFor(post.data.project)}/` : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: iso(post.data.date),
+  dateModified: iso(post.data.date),
+  author: { '@type': 'Person', name: 'Zynu', url: 'https://izynu.github.io/' },
+  publisher: { '@type': 'Person', name: 'Zynu' },
+  mainEntityOfPage: `https://izynu.github.io/writing/${post.id}/`,
+  about: post.data.topic,
+};
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedAt={post.data.date.toISOString()}
+  jsonLd={jsonLd}
+>
+  <article class="post">
+    <div class="container post__wrap">
+      <a class="back" href="/writing/">
+        <Icon name="arrow-left" size={14} />
+        Writing
+      </a>
+
+      <header class="post__head">
+        <div class="post__meta">
+          <span class="post__topic">{post.data.topic}</span>
+          <span class="post__sep" aria-hidden="true">/</span>
+          <time class="mono post__date" datetime={iso(post.data.date)}>{fmt(post.data.date)}</time>
+          <span class="post__sep" aria-hidden="true">/</span>
+          <span class="mono post__read">{post.data.readingTime}</span>
+        </div>
+
+        <h1 class="post__title">{post.data.title}</h1>
+        <p class="post__lede">{post.data.description}</p>
+      </header>
+
+      <hr class="rule" />
+
+      <div class="reading glass">
+        <div class="prose prose--post">
+          <Content />
+        </div>
+      </div>
+
+      <footer class="post__foot">
+        <div class="post__author">
+          <span class="post__by mono">Written by Zynu</span>
+          <p>
+            Developer and BBA Entrepreneurship student in India. These notes come from building the
+            projects on this site.
+          </p>
+        </div>
+
+        <nav class="post__links" aria-label="Related links">
+          {
+            projectHref && post.data.project && (
+              <a class="post__link" href={projectHref}>
+                <span class="post__link-k mono">Project</span>
+                <span class="post__link-v">
+                  {post.data.project}
+                  <Icon name="arrow-right" size={13} />
+                </span>
+              </a>
+            )
+          }
+          {
+            post.data.repo && (
+              <a class="post__link" href={post.data.repo} rel="noopener">
+                <span class="post__link-k mono">Source</span>
+                <span class="post__link-v">
+                  Repository
+                  <Icon name="external" size={13} />
+                </span>
+              </a>
+            )
+          }
+          <a class="post__link" href="/writing/">
+            <span class="post__link-k mono">More</span>
+            <span class="post__link-v">
+              All writing
+              <Icon name="arrow-right" size={13} />
+            </span>
+          </a>
+        </nav>
+      </footer>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post {
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--s-8);
+  }
+
+  .post__wrap {
+    max-width: 48rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color var(--dur-1) var(--ease-out), gap var(--dur-2) var(--ease-out);
+  }
+
+  .back:hover {
+    color: var(--ink);
+    gap: 0.7rem;
+  }
+
+  .post__head {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+  }
+
+  .post__topic {
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-size: 0.76rem;
+  }
+
+  .post__sep {
+    color: var(--ink-3);
+    opacity: 0.5;
+  }
+
+  .post__date,
+  .post__read {
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+    font-size: 0.76rem;
+  }
+
+  .post__title {
+    font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+    max-width: 24ch;
+  }
+
+  .post__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .rule {
+    margin-block: var(--s-6) var(--s-7);
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Long reading sits on a calm, opaque glass panel so text never fights the backdrop */
+  .reading {
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    background: linear-gradient(180deg, var(--glass-bg-strong), var(--glass-bg));
+  }
+
+  :root[data-theme='light'] .reading {
+    background: linear-gradient(180deg, var(--glass-bg-strong), rgba(252, 250, 246, 0.72));
+  }
+
+  .prose--post {
+    max-width: var(--measure-wide);
+    font-size: 1.14rem;
+    line-height: 1.74;
+  }
+
+  .prose--post :global(> p:first-of-type) {
+    font-size: 1.22rem;
+    color: var(--ink);
+  }
+
+  .prose--post :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.2;
+  }
+
+  .prose--post :global(h3) {
+    margin-top: 2.2em;
+  }
+
+  .prose--post :global(a) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .post__foot {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: var(--s-7);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .post__author {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 44ch;
+  }
+
+  .post__by {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .post__author p {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .post__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  .post__link {
+    display: grid;
+    gap: 0.3rem;
+    min-height: 44px;
+    padding: var(--s-4);
+    background: var(--glass-bg-soft);
+    text-decoration: none;
+    transition: background-color var(--dur-1) var(--ease-out);
+  }
+
+  .post__link:hover {
+    background: var(--glass-bg);
+  }
+
+  .post__link-k {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .post__link-v {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .post__link:hover .post__link-v {
+    color: var(--accent);
+  }
+
+  @media (max-width: 520px) {
+    .prose--post {
+      font-size: 1.06rem;
+    }
+  }
+</style>

@@ -1,0 +1,180 @@
+/* Design tokens. Dark liquid glass is the default; light is the alternate. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: deep, warm-black glass */
+  --paper: #0b0c0e;
+  --paper-raised: #121417;
+  --paper-sunk: #070809;
+  --paper-float: #171a1e;
+
+  /* Ink: warm off-white, never pure */
+  --ink: #f2eee7;
+  --ink-2: #cfc8bd;
+  --ink-3: #9d968a;
+  --ink-inverse: #14110d;
+  --ink-inverse-2: #3a342c;
+
+  /* Accents, earth-derived: ochre and deep teal only */
+  --ochre-700: #e0a46a;
+  --ochre-600: #d6935a;
+  --ochre-500: #c9834a;
+  --ochre-200: #4a3826;
+  --ochre-300: #e0a46a;
+  --teal-800: #8fc7c0;
+  --teal-700: #7db8b1;
+  --teal-300: #8fc7c0;
+
+  /* Lines */
+  --line: rgba(242, 238, 231, 0.1);
+  --line-strong: rgba(242, 238, 231, 0.22);
+  --line-inverse: rgba(20, 17, 13, 0.16);
+
+  /* Glass: translucent, lit from above, with a specular edge */
+  --glass-bg: rgba(20, 23, 27, 0.55);
+  --glass-bg-strong: rgba(18, 20, 23, 0.82);
+  --glass-bg-soft: rgba(24, 27, 31, 0.38);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-blur: 22px;
+  --glass-saturate: 1.5;
+  --glass-sheen: rgba(255, 255, 255, 0.055);
+
+  /* Ambient light behind the glass */
+  --ambient-ochre: rgba(224, 164, 106, 0.13);
+  --ambient-teal: rgba(143, 199, 192, 0.09);
+  --ambient-deep: rgba(0, 0, 0, 0.55);
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -18px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.45), 0 40px 80px -32px rgba(0, 0, 0, 0.9);
+  --shadow-glass: inset 0 1px 0 var(--glass-sheen), inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 18px 48px -24px rgba(0, 0, 0, 0.85);
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --step--2: clamp(0.76rem, 0.73rem + 0.14vw, 0.82rem);
+  --step--1: clamp(0.83rem, 0.79rem + 0.18vw, 0.92rem);
+  --step-0: clamp(0.95rem, 0.91rem + 0.2vw, 1.04rem);
+  --step-1: clamp(1.12rem, 1.05rem + 0.32vw, 1.28rem);
+  --step-2: clamp(1.3rem, 1.19rem + 0.52vw, 1.6rem);
+  --step-3: clamp(1.58rem, 1.38rem + 0.9vw, 2.1rem);
+  --step-4: clamp(1.95rem, 1.6rem + 1.5vw, 2.85rem);
+  --step-5: clamp(2.45rem, 1.85rem + 2.6vw, 4rem);
+  --step-6: clamp(3rem, 2rem + 4.4vw, 5.6rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.24;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.012em;
+  --tracking-wide: 0.12em;
+
+  /* Space: 4px base */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+
+  /* Layout */
+  --measure: 34rem;
+  --measure-wide: 42rem;
+  --container: 78rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4rem, 9vw, 7.5rem);
+
+  /* Structure: small, controlled corner radii. Never pill. */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  --z-nav: 100;
+  --z-skip: 200;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-in-out: cubic-bezier(0.6, 0.02, 0.2, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 340ms;
+  --dur-4: 620ms;
+
+  --focus: 2px solid var(--teal-300);
+  --focus-offset: 3px;
+}
+
+/* Light: warm paper, same geometry, quieter surfaces */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --paper: #f4f1ec;
+  --paper-raised: #fbf9f6;
+  --paper-sunk: #eae5dc;
+  --paper-float: #ffffff;
+
+  --ink: #14110d;
+  --ink-2: #3a342c;
+  --ink-3: #635b4f;
+  --ink-inverse: #f2eee7;
+  --ink-inverse-2: #cfc8bd;
+
+  --ochre-700: #8a4b16;
+  --ochre-600: #a45a1b;
+  --ochre-500: #b8661f;
+  --ochre-200: #e8d3b8;
+  --ochre-300: #e0a46a;
+  --teal-800: #1f4e4a;
+  --teal-700: #2a6460;
+  --teal-300: #8fc7c0;
+
+  --line: rgba(20, 17, 13, 0.12);
+  --line-strong: rgba(20, 17, 13, 0.24);
+  --line-inverse: rgba(242, 238, 231, 0.2);
+
+  --glass-bg: rgba(252, 250, 246, 0.5);
+  --glass-bg-strong: rgba(252, 250, 246, 0.82);
+  --glass-bg-soft: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-edge: rgba(20, 17, 13, 0.1);
+  --glass-sheen: rgba(255, 255, 255, 0.75);
+
+  --ambient-ochre: rgba(224, 164, 106, 0.24);
+  --ambient-teal: rgba(70, 130, 124, 0.12);
+  --ambient-deep: rgba(255, 255, 255, 0.5);
+
+  --shadow-sm: 0 1px 2px rgba(20, 17, 13, 0.07);
+  --shadow-md: 0 2px 6px rgba(20, 17, 13, 0.05), 0 16px 38px -20px rgba(20, 17, 13, 0.28);
+  --shadow-lg: 0 4px 10px rgba(20, 17, 13, 0.06), 0 36px 70px -30px rgba(20, 17, 13, 0.3);
+  --shadow-glass: inset 0 1px 0 var(--glass-sheen), inset 0 -1px 0 rgba(20, 17, 13, 0.04),
+    0 16px 40px -22px rgba(20, 17, 13, 0.28);
+
+  --focus: 2px solid var(--teal-700);
+}
+
+/* Semantic aliases */
+:root {
+  --bg: var(--paper);
+  --bg-raised: var(--paper-raised);
+  --text: var(--ink);
+  --text-muted: var(--ink-3);
+  --text-soft: var(--ink-2);
+  --accent: var(--ochre-700);
+  --accent-2: var(--teal-800);
+  --border: var(--line);
+}

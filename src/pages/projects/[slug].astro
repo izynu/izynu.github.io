@@ -1,0 +1,719 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getCollection, render } from 'astro:content';
+import { getProject, projects, disciplineColors } from '@/data/projects';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const meta = getProject(entry.id);
+const accent = meta ? disciplineColors[meta.discipline] : disciplineColors.Research;
+const discipline = meta?.discipline ?? 'Project';
+
+const sameDiscipline = projects.filter((p) => p.slug !== entry.id && meta && p.discipline === meta.discipline);
+const others = projects.filter((p) => p.slug !== entry.id && !sameDiscipline.includes(p));
+const related = [...sameDiscipline, ...others].slice(0, 3);
+
+const shot = `/shots/${entry.id}.png`;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: d.name,
+  description: d.tagline,
+  codeRepository: d.repo,
+  programmingLanguage: d.stack,
+  author: { '@type': 'Person', name: 'Zynu', url: 'https://izynu.github.io' },
+  url: `https://izynu.github.io/projects/${entry.id}/`,
+  ...(d.license !== 'Not declared'
+    ? { license: `https://spdx.org/licenses/${d.license}.html` }
+    : {}),
+};
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Projects', item: 'https://izynu.github.io/projects/' },
+    { '@type': 'ListItem', position: 2, name: d.name, item: `https://izynu.github.io/projects/${entry.id}/` },
+  ],
+};
+---
+
+<Layout title={d.name} description={d.headline} type="article" image={`/og/projects/${entry.id}.png`} jsonLd={[ld, breadcrumb]}>
+  <article class="project" style={`--pa-light: ${accent.light}; --pa-dark: ${accent.dark}`}>
+    <header class="p-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/projects/">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{d.name}</span>
+        </nav>
+
+        <div class="p-head__grid">
+          <div class="p-head__main">
+            <p class="p-kicker" data-enter>
+              <span class="p-dot" aria-hidden="true"></span>
+              <span>{discipline}</span>
+              <span class="p-kicker__sep" aria-hidden="true"></span>
+              <span>{d.status}</span>
+              <span class="p-kicker__sep" aria-hidden="true"></span>
+              <span class="mono">{d.year}</span>
+            </p>
+            <h1 data-enter style="--enter-delay: 1">{d.name}</h1>
+            <p class="p-tagline" data-enter style="--enter-delay: 2">{d.tagline}</p>
+            <p class="p-headline" data-enter style="--enter-delay: 3">{d.headline}</p>
+
+            <div class="p-actions" data-enter style="--enter-delay: 4">
+              <a class="btn" href={d.repo} rel="noopener">
+                <Icon name="github" size={15} />
+                Repository
+              </a>
+              {
+                d.docs && (
+                  <a class="btn btn--ghost" href={d.docs} rel="noopener">
+                    Documentation
+                    <Icon name="arrow-up-right" size={14} data-arrow />
+                  </a>
+                )
+              }
+              {
+                d.demo && (
+                  <a class="btn btn--ghost" href={d.demo} rel="noopener">
+                    Live demo
+                    <Icon name="arrow-up-right" size={14} data-arrow />
+                  </a>
+                )
+              }
+            </div>
+          </div>
+
+          <dl class="p-spec" data-enter style="--enter-delay: 3">
+            <div><dt>Licence</dt><dd>{d.license}</dd></div>
+            <div><dt>Version</dt><dd class="mono">{d.version ?? 'Not released'}</dd></div>
+            <div><dt>Primary language</dt><dd>{d.language}</dd></div>
+            <div><dt>Status</dt><dd><span class="status-dot"></span>{d.status}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    {
+      d.facts.length > 0 && (
+        <div class="container">
+          <ul class="p-facts" data-reveal aria-label="Key figures">
+            {d.facts.map((f) => (
+              <li>
+                <span class="p-facts__value num">{f.value}</span>
+                <span class="p-facts__label">{f.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="container p-body">
+      <div class="p-rail">
+        <nav class="p-toc" aria-label="On this page">
+          <span class="p-toc__head mono">On this page</span>
+          <a href="#overview">Overview</a>
+          <a href="#features">What it does</a>
+          {d.stack.length > 0 && <a href="#stack">Stack</a>}
+          {d.limits.length > 0 && <a href="#limits">Limits</a>}
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+
+      <div class="p-main">
+        <section class="p-section" id="overview">
+          <span class="p-label">01 / Overview</span>
+          <div class="prose">
+            <Content />
+          </div>
+        </section>
+
+        <section class="p-section" id="features" data-reveal>
+          <span class="p-label">02 / What it does</span>
+          <ol class="features">
+            {
+              d.features.map((f, i) => (
+                <li class="feature">
+                  <span class="feature__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="feature__body">
+                    <h3>{f.title}</h3>
+                    <p>{f.detail}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <figure class="p-shot" data-reveal>
+              <a
+                href={shot}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Open the ${d.name} screenshot at full size`}
+              >
+                <img
+                  src={shot}
+                  alt={`The ${d.name} documentation site, captured in a browser`}
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                The project's own documentation page, captured in a browser. The repository is the
+                source of every detail on this page.
+              </figcaption>
+        </figure>
+
+        {
+          d.stack.length > 0 && (
+            <section class="p-section" id="stack" data-reveal>
+              <span class="p-label">03 / Stack</span>
+              <ul class="stack-list">
+                {d.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          d.limits.length > 0 && (
+            <section class="p-section" id="limits" data-reveal>
+              <span class="p-label">04 / Limits and non-goals</span>
+              <p class="p-limits__intro">
+                Taken from the repository. These are the things the project says it does not do, or
+                the places it can fail.
+              </p>
+              <ul class="limits">
+                {d.limits.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="p-section" id="sources" data-reveal>
+          <span class="p-label">05 / Where these facts come from</span>
+          <ul class="sources">
+            {
+              d.sources.map((s) => (
+                <li class="mono">{s}</li>
+              ))
+            }
+          </ul>
+          <p class="p-sources__note">
+            Counts, versions and licences on this page were read from the repository at the date of
+            writing. If a page and the repository disagree, the repository is correct. Found an
+            error? <a href="https://github.com/izynu/izynu.github.io/issues" rel="noopener">Open an issue</a>.
+          </p>
+        </section>
+
+        <nav class="p-foot" aria-label="Project links">
+          <a class="btn btn--ghost" href="/projects/">
+            <Icon name="arrow-left" size={14} />
+            All projects
+          </a>
+          <a class="link" href={d.repo} rel="noopener">
+            Read the code
+            <Icon name="external" size={13} />
+          </a>
+        </nav>
+      </div>
+    </div>
+  </article>
+
+  <section class="more">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__titles">
+          <span class="eyebrow">Keep looking</span>
+          <h2>Other projects</h2>
+        </div>
+        <a class="link" href="/projects/">All projects <Icon name="arrow-right" size={13} /></a>
+      </div>
+      <div class="more__grid">
+        {related.map((p) => <ProjectCard project={p} compact />)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .p-head {
+    padding-block: var(--s-4) var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+    margin-bottom: var(--s-6);
+  }
+
+  .crumbs a {
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+
+  .p-head__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 0.7fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .p-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .p-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--pa-light);
+    flex: none;
+  }
+
+  :global(:root[data-theme='dark']) .p-dot {
+    background: var(--pa-dark);
+  }
+
+  .p-dot + span {
+    color: var(--pa-light);
+  }
+
+  :global(:root[data-theme='dark']) .p-dot + span {
+    color: var(--pa-dark);
+  }
+
+  .p-kicker__sep {
+    width: 1rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .p-head h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.032em;
+    margin-top: var(--s-4);
+  }
+
+  .p-tagline {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.4;
+    color: var(--ink-2);
+    margin-top: var(--s-4);
+    max-width: 28ch;
+  }
+
+  .p-headline {
+    font-size: var(--step--1);
+    line-height: 1.65;
+    color: var(--ink-3);
+    max-width: 52ch;
+    margin-top: var(--s-4);
+  }
+
+  .p-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+
+  .p-spec {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0.4rem var(--s-5);
+    border-radius: var(--r-lg);
+    background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 26px 60px -44px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  .p-spec > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .p-spec > div:last-child {
+    border-bottom: 0;
+  }
+
+  .p-spec dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .p-spec dd {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .p-spec dd .status-dot {
+    width: 0.4em;
+    height: 0.4em;
+  }
+
+  .p-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1px;
+    list-style: none;
+    padding: 0;
+    margin: var(--s-6) 0 0;
+    background: var(--line);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 24px 56px -44px rgba(0, 0, 0, 0.95);
+  }
+
+  .p-facts li {
+    display: grid;
+    gap: 0.3rem;
+    padding: var(--s-4) var(--s-5);
+    background: var(--glass-bg-strong);
+  }
+
+  .p-facts__value {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .p-facts__label {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+
+  .p-body {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: var(--s-7) 0;
+    align-items: start;
+  }
+
+  .p-rail {
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .p-toc {
+    display: grid;
+    gap: 0.5rem;
+    padding: var(--s-4);
+    border-radius: var(--r-md);
+    background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 22px 50px -44px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  .p-toc__head {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.3rem;
+  }
+
+  .p-toc a {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .p-toc a:hover {
+    color: var(--accent);
+  }
+
+  .p-main {
+    min-width: 0;
+    max-width: 44rem;
+  }
+
+  .p-section {
+    padding-block: var(--s-7);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .p-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: var(--s-4);
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .feature:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .feature__num {
+    font-size: 0.72rem;
+    color: var(--accent);
+    padding-top: 0.25rem;
+  }
+
+  .feature__body h3 {
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+
+  .feature__body p {
+    margin-top: 0.4rem;
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  .p-shot {
+    margin-block: var(--s-6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--glass-bg-strong);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 34px 70px -46px rgba(0, 0, 0, 0.98);
+  }
+
+  .p-shot a {
+    display: block;
+    line-height: 0;
+  }
+
+  .p-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform var(--dur-4) var(--ease-out);
+  }
+
+  .p-shot:hover img {
+    transform: scale(1.012);
+  }
+
+  .p-shot figcaption {
+    padding: var(--s-3) var(--s-4);
+    border-top: 1px solid var(--glass-border);
+    background: rgba(8, 9, 11, 0.55);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  :root[data-theme='light'] .p-shot figcaption {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .stack-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .stack-list li {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-xs);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-2);
+    background: var(--bg-raised);
+  }
+
+  .p-limits__intro {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    margin-bottom: var(--s-4);
+    max-width: 52ch;
+  }
+
+  .limits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .limits li {
+    position: relative;
+    padding-left: 1.3rem;
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .limits li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.55rem;
+    height: 1px;
+    background: var(--ochre-600);
+  }
+
+  .sources {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+  }
+
+  .sources li {
+    font-size: 0.76rem;
+    color: var(--ink-3);
+  }
+
+  .p-sources__note {
+    margin-top: var(--s-4);
+    font-size: var(--step--1);
+    line-height: 1.6;
+    color: var(--ink-3);
+    max-width: 52ch;
+  }
+
+  .p-sources__note a {
+    color: var(--accent);
+  }
+
+  .p-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-foot .btn svg {
+    margin-right: 0.2rem;
+  }
+
+  .more {
+    padding-block: var(--s-8);
+  }
+
+  .more .container {
+    border-radius: var(--r-xl);
+    background: linear-gradient(176deg, var(--glass-bg), var(--glass-bg-soft) 52%, transparent 92%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 44px 96px -66px rgba(0, 0, 0, 0.95);
+    padding-block: var(--s-7);
+    padding-inline: var(--s-6);
+  }
+
+  .more__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s-4);
+  }
+
+  @media (max-width: 900px) {
+    .p-head__grid {
+      grid-template-columns: 1fr;
+    }
+    .p-body {
+      grid-template-columns: 1fr;
+      padding-top: var(--s-6);
+    }
+    .p-rail {
+      display: none;
+    }
+    .p-main {
+      max-width: none;
+    }
+  }
+</style>

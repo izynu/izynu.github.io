@@ -1,0 +1,24 @@
+---
+import tokens from '@/styles/tokens.css?url';
+import fonts from '@/styles/fonts.css?url';
+import base from '@/styles/base.css?url';
+import components from '@/styles/components.css?url';
+import motion from '@/styles/motion.css?url';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <slot name="head" />
+    <link rel="stylesheet" href={tokens} />
+    <link rel="stylesheet" href={fonts} />
+    <link rel="stylesheet" href={base} />
+    <link rel="stylesheet" href={components} />
+    <link rel="stylesheet" href={motion} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

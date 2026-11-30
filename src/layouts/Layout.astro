@@ -1,0 +1,163 @@
+---
+import Base from './Base.astro';
+import SEO from '@/components/SEO.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ThemeInit from '@/components/ThemeInit.astro';
+import NavScripts from '@/components/NavScripts.astro';
+import { ClientRouter } from 'astro:transitions';
+import { site } from '@/data/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  publishedAt?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, image, type = 'website', noindex = false, publishedAt, jsonLd } =
+  Astro.props;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.handle,
+  url: site.url,
+  jobTitle: 'Developer',
+  description: site.description,
+  knowsAbout: [
+    'Software development',
+    'Open-source software',
+    'Artificial intelligence agents',
+    'Web accessibility',
+    'Design systems',
+    'Entrepreneurship',
+    'Business development',
+  ],
+  sameAs: [
+    'https://github.com/izynu',
+    'https://www.linkedin.com/in/zynu/',
+    'https://x.com/iZynu_',
+    'https://www.reddit.com/user/izynu/',
+    'https://www.youtube.com/@izynu',
+    'https://www.facebook.com/iZynu',
+  ],
+};
+
+const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd];
+---
+
+<Base>
+  <ThemeInit slot="head" />
+  <SEO
+    slot="head"
+    title={title}
+    description={description}
+    image={image}
+    type={type}
+    noindex={noindex}
+    publishedAt={publishedAt}
+  />
+  <ClientRouter slot="head" />
+  {
+    blocks.map((block) => (
+      <script slot="head" type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))
+  }
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head" data-site-head>
+    <Header />
+  </header>
+  <NavScripts />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-head]');
+  const progress = document.querySelector<HTMLElement>('[data-progress]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 8);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(y / max, 1) : 0;
+      progress.style.setProperty('--progress', String(ratio));
+      progress.dataset.visible = y > 480 && ratio < 0.995 ? 'true' : 'false';
+    }
+  };
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  const revealAll = () => revealEls.forEach((el) => el.classList.add('is-revealed'));
+
+  if (reduce.matches || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  }
+
+  if (!reduce.matches && matchMedia('(hover: hover)').matches) {
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        const card = (event.target as Element | null)?.closest<HTMLElement>('.project-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+</script>
+
+<style is:global>
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: linear-gradient(180deg, var(--glass-bg-soft), transparent);
+    transition: background-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+  }
+
+  .site-head.is-scrolled {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 1px 0 var(--line),
+      0 20px 44px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-head.is-scrolled {
+      background: var(--paper);
+    }
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,405 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const updated = '30 November 2026';
+
+const sections = [
+  { id: 'who-runs-this-site', title: 'Who runs this site' },
+  { id: 'what-this-site-does-not-do', title: 'What this site does not do' },
+  { id: 'what-your-browser-stores', title: 'What your browser stores' },
+  { id: 'what-the-host-records', title: 'What the host records' },
+  { id: 'links-to-other-sites', title: 'Links to other sites' },
+  { id: 'children', title: 'Children' },
+  { id: 'your-rights', title: 'Your rights' },
+  { id: 'questions-and-corrections', title: 'Questions and corrections' },
+  { id: 'changes-to-this-policy', title: 'Changes to this policy' },
+];
+---
+
+<Layout
+  title="Privacy policy"
+  description="What izynu.github.io stores, what GitHub Pages records, and what this site does not collect."
+>
+  <header class="doc-head">
+    <div class="container">
+      <div class="doc-head__inner">
+        <span class="eyebrow" data-enter>Legal</span>
+        <h1 data-enter style="--enter-delay: 1">Privacy policy</h1>
+        <p class="doc-head__standfirst" data-enter style="--enter-delay: 2">
+          This page describes what this site actually does. It does not describe what a template
+          says a site might do, and it does not list anything the site has never had.
+        </p>
+        <p class="doc-head__meta mono" data-enter style="--enter-delay: 3">
+          Last updated <time datetime="2026-11-30">{updated}</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container doc-grid">
+    <aside class="doc-aside">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label mono">On this page</p>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="doc-body">
+      <div class="summary" data-reveal>
+        <p class="summary__label mono">In short</p>
+        <ul>
+          <li>No accounts, no cookies, no analytics, no advertising, no tracking pixels.</li>
+          <li>One setting is saved in your browser: light or dark theme. It stays on your device.</li>
+          <li>GitHub Pages, which serves this site, records ordinary web server logs.</li>
+          <li>Everything else is a link away, and the linked site has its own policy.</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        <h2 id="who-runs-this-site">
+          <span class="sec-num" aria-hidden="true">01</span>Who runs this site
+        </h2>
+        <p>
+          izynu.github.io is a personal portfolio run by Zynu, an individual based in India. It is
+          not a company, it has no staff, and it has no commercial purpose. It exists to publish
+          open-source projects and to explain them.
+        </p>
+        <p>
+          There is no registration, no newsletter, no contact form and no login. Nothing on the site
+          asks you for a name, an address or an email.
+        </p>
+
+        <h2 id="what-this-site-does-not-do">
+          <span class="sec-num" aria-hidden="true">02</span>What this site does not do
+        </h2>
+        <ul>
+          <li>No accounts, sign-up forms or passwords.</li>
+          <li>No analytics and no visitor counting of any kind.</li>
+          <li>No advertising, and no advertising identifiers.</li>
+          <li>No cookies.</li>
+          <li>No tracking pixels, fingerprinting scripts or session replay.</li>
+          <li>
+            No third-party fonts, scripts, images or embeds. Every file on a page is served from
+            izynu.github.io. The fonts are stored in the same repository as the pages.
+          </li>
+          <li>
+            No selling, renting or sharing of personal data, because the site collects none of its
+            own.
+          </li>
+        </ul>
+
+        <h2 id="what-your-browser-stores">
+          <span class="sec-num" aria-hidden="true">03</span>What your browser stores
+        </h2>
+        <p>
+          The site saves one thing in your browser: your choice of light or dark theme, kept in
+          <code>localStorage</code> under the key <code>zynu-theme</code>. The value is either
+          <code>light</code> or <code>dark</code>. It never leaves your device, it is never sent to
+          the server, and clearing site data in your browser removes it.
+        </p>
+        <p>
+          If you have never used the theme switch, nothing is stored in your browser at all. Use the
+          switch once and your choice is remembered on that device until you clear site data.
+        </p>
+        <p>
+          No cookie is set at any point. The theme value is not a cookie and is not transmitted with
+          requests for pages.
+        </p>
+
+        <h2 id="what-the-host-records">
+          <span class="sec-num" aria-hidden="true">04</span>What the host records
+        </h2>
+        <p>
+          This site is served by GitHub Pages, a hosting service operated by GitHub, Inc., a
+          Microsoft company, in the United States. Like nearly every web server, GitHub's
+          infrastructure records an entry for each request. A typical entry contains:
+        </p>
+        <ul>
+          <li>The IP address that made the request.</li>
+          <li>The date and time of the request.</li>
+          <li>The page or file requested.</li>
+          <li>The browser's user agent string.</li>
+          <li>The referring page, if your browser sends one.</li>
+        </ul>
+        <p>
+          These logs are produced by GitHub as part of running the service. The operator of this
+          site cannot read them, cannot query them for a visitor's history, and does not use them to
+          build profiles. GitHub's handling of that data is described in its own privacy statement:
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            rel="noopener">GitHub General Privacy Statement</a
+          >.
+        </p>
+        <p>
+          Because the site makes no request to any other domain while a page loads, there is no
+          other host that sees your visit.
+        </p>
+
+        <h2 id="links-to-other-sites">
+          <span class="sec-num" aria-hidden="true">05</span>Links to other sites
+        </h2>
+        <p>
+          Pages link to GitHub, LinkedIn, X, Reddit, YouTube, Facebook, and to per-project sites
+          served at paths on izynu.github.io such as <code>/arguo/</code>. The social networks are
+          separate services with their own policies. Nothing is loaded from them until you follow a
+          link, and once you do, the destination's policy applies instead of this one.
+        </p>
+
+        <h2 id="children">
+          <span class="sec-num" aria-hidden="true">06</span>Children
+        </h2>
+        <p>
+          The site is not directed at children under 13. It collects no personal data from anyone,
+          including children, so there is nothing for a parent or guardian to request the deletion
+          of on this site. If a child follows a link to a social network, that network's own age
+          rules and policy apply.
+        </p>
+
+        <h2 id="your-rights">
+          <span class="sec-num" aria-hidden="true">07</span>Your rights
+        </h2>
+        <p>
+          Because this site collects no personal data of its own, there is no record held here that
+          could be exported, corrected or erased. Nothing is profiled and nothing is sold.
+        </p>
+        <p>
+          Under India's Digital Personal Data Protection Act 2023, and under the General Data
+          Protection Regulation for visitors in the European Union and the United Kingdom, you have
+          the right to ask what personal data is held about you and to have it erased. That right is
+          respected here. For data held in GitHub's server logs, the request has to go to GitHub,
+          because those logs are under GitHub's control rather than this site's. A request sent here
+          about GitHub's logs will be passed on.
+        </p>
+
+        <h2 id="questions-and-corrections">
+          <span class="sec-num" aria-hidden="true">08</span>Questions and corrections
+        </h2>
+        <p>
+          No email address is published for this site. Questions, corrections and privacy requests
+          can be raised as an issue at
+          <a href="https://github.com/izynu/izynu.github.io/issues" rel="noopener"
+            >github.com/izynu/izynu.github.io/issues</a
+          >. Issues on that repository are public, so please do not include personal details in
+          one.
+        </p>
+
+        <h2 id="changes-to-this-policy">
+          <span class="sec-num" aria-hidden="true">09</span>Changes to this policy
+        </h2>
+        <p>
+          If the site ever adds something that changes this policy, such as a contact form or a
+          newsletter, this page will be updated before that feature goes live, and the date at the
+          top will change. The site does not add such features quietly.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .doc-head {
+    padding-block: clamp(3rem, 7vw, 5rem) var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-head__inner {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 48rem;
+  }
+
+  .doc-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+  }
+
+  .doc-head__standfirst {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .doc-head__meta {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    margin-top: var(--s-2);
+  }
+
+  .doc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 42rem);
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: var(--s-7) var(--s-8);
+  }
+
+  .doc-aside {
+    position: relative;
+  }
+
+  .toc {
+    position: sticky;
+    top: 6rem;
+    padding: var(--s-4) var(--s-4) var(--s-4) var(--s-3);
+    background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
+    backdrop-filter: blur(16px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 18px 40px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .toc__label {
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: var(--s-3);
+  }
+
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc a {
+    display: block;
+    padding-block: 0.18rem;
+    padding-left: var(--s-3);
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-left: 1px solid transparent;
+    margin-left: -1px;
+    transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+  }
+
+  .toc a:hover {
+    color: var(--ink);
+    border-left-color: var(--accent);
+  }
+
+  .doc-body {
+    min-width: 0;
+    max-width: var(--measure-wide);
+    padding: clamp(1.5rem, 3.4vw, 2.75rem);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 30px 70px -44px rgba(0, 0, 0, 0.85);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .doc-body {
+      background: var(--paper-raised);
+    }
+  }
+
+  /* Summary sits brighter than the article panel so it reads as a note, not body copy */
+  .summary {
+    position: relative;
+    border: 1px solid var(--glass-edge);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--r-md);
+    background: linear-gradient(168deg, var(--glass-bg-soft), var(--glass-bg-strong));
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 20px 44px -32px rgba(0, 0, 0, 0.85);
+    padding: var(--s-5);
+    margin-bottom: var(--s-7);
+    max-width: 100%;
+  }
+
+  .summary__label {
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--s-3);
+  }
+
+  .summary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .summary li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .summary li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.42rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .sec-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .prose h2 {
+    scroll-margin-top: 6rem;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .prose > h2:first-of-type {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  @media (max-width: 900px) {
+    .doc-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    .doc-aside {
+      display: none;
+    }
+
+    .doc-body {
+      padding: var(--s-5);
+    }
+  }
+</style>

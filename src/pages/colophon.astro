@@ -1,0 +1,508 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+
+const updated = '30 November 2026';
+
+const fonts = [
+  {
+    name: 'Fraunces',
+    role: 'Display headings',
+    detail: 'A variable serif with optical size, weight, softness and a "wonk" axis. Used at a single weight for page titles and section heads.',
+  },
+  {
+    name: 'Newsreader',
+    role: 'Reading text',
+    detail: 'A variable serif designed for long reading. Carries paragraphs, standfirsts and the prose on the legal pages.',
+  },
+  {
+    name: 'Inter',
+    role: 'Interface',
+    detail: 'A variable sans for navigation, buttons, labels and the small structural text. Chosen for its legibility at small sizes.',
+  },
+  {
+    name: 'JetBrains Mono',
+    role: 'Labels and code',
+    detail: 'A monospace for section numbers, metadata, project disciplines and inline code.',
+  },
+];
+
+const stack = [
+  { label: 'Framework', value: 'Astro, static output' },
+  { label: 'Styling', value: 'Hand-written CSS and custom properties' },
+  { label: 'Scripts', value: 'Two small inline modules' },
+  { label: 'Fonts', value: 'Self-hosted variable woff2, latin subset' },
+  { label: 'Icons', value: 'Inline SVG, drawn for this site' },
+  { label: 'Host', value: 'GitHub Pages' },
+];
+---
+
+<Layout
+  title="Colophon"
+  description="How izynu.github.io is built: the stack, the type, the accessibility approach and what the site deliberately leaves out."
+>
+  <header class="doc-head">
+    <div class="container">
+      <div class="doc-head__inner">
+        <span class="eyebrow" data-enter>Colophon</span>
+        <h1 data-enter style="--enter-delay: 1">How this site is made</h1>
+        <p class="doc-head__standfirst" data-enter style="--enter-delay: 2">
+          The stack, the type and the rules behind the pages. Written so that someone else could
+          rebuild the site from this page alone.
+        </p>
+        <p class="doc-head__meta mono" data-enter style="--enter-delay: 3">
+          Last updated <time datetime="2026-11-30">{updated}</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container colophon">
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Stack</span>
+        <h2>Built as static files</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          The site is generated with Astro and shipped as plain HTML, one stylesheet per layer and a
+          handful of small scripts. There is no server, no database and no client-side framework.
+          Pages are written as components, and the build turns them into files that GitHub Pages
+          serves directly.
+        </p>
+        <dl class="spec">
+          {
+            stack.map((s) => (
+              <div>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Style</span>
+        <h2>One stylesheet per layer</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          CSS is written by hand, without a framework, in layers: tokens, a base reset, components,
+          motion. Every colour, size and spacing value is a custom property defined once. The
+          default palette is deep near-black glass lit by an ochre and teal ambient field, with a
+          warm paper light theme available from the switch in the header.
+        </p>
+        <p>
+          Translucency follows the material: the navigation bar, the footer, the buttons, the table
+          of contents and the reading panels are glass over that ambient field, each with a fine
+          specular edge along its top lip. Reading text sits on a near-opaque panel so it never
+          competes with what is moving behind it. Corner radii are small throughout; there are no
+          pill-shaped buttons.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Type</span>
+        <h2>Four families, all variable</h2>
+      </div>
+      <div class="block__body">
+        <ul class="font-list">
+          {
+            fonts.map((f) => (
+              <li>
+                <div class="font-list__head">
+                  <span class="font-list__name">{f.name}</span>
+                  <span class="tag">{f.role}</span>
+                </div>
+                <p>{f.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="small-note">
+          All four are stored in this repository and served from this domain as variable woff2
+          files, latin subset only. No request leaves the site to fetch a font.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Content</span>
+        <h2>How the pages are written</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          Facts about projects come from their repositories: the README, the licence file, the
+          changelog and the project's own data files. Counts and version numbers are copied from
+          those sources rather than estimated. Where a project has a limit or a caveat, the page
+          states it next to what the project does.
+        </p>
+        <p>
+          This site does not publish visitor counters, download figures, testimonials or ratings.
+          None of those could be verified from a public record, so they are left out rather than
+          invented. If a number appears on a project page, it can be traced to the repository.
+        </p>
+        <a class="link" href="/projects/">
+          See the projects <Icon name="arrow-right" size={13} />
+        </a>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Access</span>
+        <h2>Accessibility approach</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          Every page targets WCAG 2.2 at level AA. Body text clears the 4.5:1 contrast minimum in
+          both light and dark themes, and all text is checked against the surface it actually sits
+          on. Information is never carried by colour alone.
+        </p>
+        <ul class="checklist">
+          <li>A skip link is the first item in the tab order.</li>
+          <li>Focus outlines are visible and never removed without a replacement.</li>
+          <li>Navigation is operable by keyboard, and the mobile menu closes with Escape.</li>
+          <li>Headings run in order, with one main heading per page.</li>
+          <li>Animations stop entirely under <code>prefers-reduced-motion</code>.</li>
+          <li>Every link and button has an accessible name.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Performance</span>
+        <h2>Kept small on purpose</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          Pages are static HTML with no hydration. The only JavaScript does four things: read the
+          saved theme before paint, switch the theme, open the mobile menu, and reveal sections as
+          they scroll into view. Reveals use one intersection observer and are removed after they
+          fire. There are no third-party scripts to load, block or fail.
+        </p>
+        <p>
+          Fonts are subset to latin and loaded with <code>swap</code>. Images are inline SVG where
+          possible, and the rest are optimised at build time.
+        </p>
+        <p>
+          The glass is CSS only. Blur and saturation come from <code>backdrop-filter</code> on a
+          fixed ambient field, so there is no image to decode and nothing to load. A browser without
+          <code>backdrop-filter</code> receives a plain opaque surface instead, and a reader who
+          prefers reduced motion gets a still page.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Source</span>
+        <h2>Licence and reuse</h2>
+      </div>
+      <div class="block__body">
+        <p>
+          The source for this site is public at
+          <a href="https://github.com/izynu/izynu.github.io" rel="noopener"
+            >github.com/izynu/izynu.github.io</a
+          >. Written content is licensed
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a
+          >, so you may reuse it with attribution. The projects linked from here keep their own
+          licences, listed on the
+          <a href="/terms/#software-and-licences">terms page</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="block block--last" data-reveal>
+      <div class="block__label">
+        <span class="eyebrow">Absences</span>
+        <h2>What is not here</h2>
+      </div>
+      <div class="block__body">
+        <ul class="absence">
+          <li>No analytics or visitor counting.</li>
+          <li>No cookies.</li>
+          <li>No comments.</li>
+          <li>No newsletter.</li>
+          <li>No advertising.</li>
+          <li>No third-party embeds, fonts or trackers.</li>
+        </ul>
+        <p class="small-note">
+          These are not planned either. If that ever changes, the
+          <a href="/privacy/">privacy policy</a> will change first.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .doc-head {
+    padding-block: clamp(3rem, 7vw, 5rem) var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-head__inner {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 48rem;
+  }
+
+  .doc-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+  }
+
+  .doc-head__standfirst {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .doc-head__meta {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    margin-top: var(--s-2);
+  }
+
+  .colophon {
+    padding-block: var(--s-7) var(--s-8);
+    display: grid;
+    gap: 0;
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding-block: var(--s-7);
+    border-top: 1px solid var(--border);
+  }
+
+  .block:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .block__label {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+
+  .block__label h2 {
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .block__body {
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+    max-width: var(--measure-wide);
+  }
+
+  .block__body > .spec,
+  .block__body > .font-list,
+  .block__body > .absence {
+    width: 100%;
+  }
+
+  .block__body > p {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.68;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  .spec {
+    display: grid;
+    margin: var(--s-2) 0 0;
+    padding-inline: var(--s-4);
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .spec > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: 0.62rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec > div:last-child {
+    border-bottom: 0;
+  }
+
+  .spec dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .spec dd {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .font-list {
+    list-style: none;
+    padding-inline: var(--s-4);
+    margin: 0;
+    display: grid;
+    gap: 0;
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .font-list li {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .font-list li:last-child {
+    border-bottom: 0;
+  }
+
+  /* The shared tag scales below 12px on narrow screens; hold it at a legible size here */
+  .font-list__head :global(.tag) {
+    font-size: 0.78rem;
+  }
+
+  .font-list__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+
+  .font-list__name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .font-list p {
+    font-size: var(--step--1);
+    line-height: 1.6;
+    color: var(--ink-3);
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .small-note {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    line-height: 1.6;
+    max-width: 58ch;
+    font-family: var(--font-sans);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 58ch;
+  }
+
+  .checklist li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    width: 0.62rem;
+    height: 0.36rem;
+    border-left: 1.5px solid var(--teal-700);
+    border-bottom: 1.5px solid var(--teal-700);
+    transform: rotate(-45deg);
+  }
+
+  .absence {
+    list-style: none;
+    padding: var(--s-4) var(--s-4) 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0 2rem;
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .absence li {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .absence li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.12rem;
+    width: 0.7rem;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: color-mix(in oklab, var(--paper-sunk) 60%, transparent);
+    padding: 0.1em 0.34em;
+    border-radius: var(--r-xs);
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+  }
+</style>

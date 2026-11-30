@@ -1,0 +1,404 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { projects, disciplineColors, type Discipline } from '@/data/projects';
+
+const byDiscipline = new Map<Discipline, typeof projects>();
+for (const p of projects) {
+  const list = byDiscipline.get(p.discipline) ?? [];
+  (list as any[]).push(p);
+  byDiscipline.set(p.discipline, list as any);
+}
+
+const sections = [
+  { key: 'Research' as Discipline, title: 'Research', body: 'Tools that treat a claim as something to check, with the source kept beside it.' },
+  { key: 'Design' as Discipline, title: 'Design and colour', body: 'Art direction, colour and type as data a person or a program can inspect.', also: ['Colour', 'Type'] as Discipline[] },
+  { key: 'Frontend' as Discipline, title: 'Frontend', body: 'A method for interface work, packaged so a coding agent can follow it.' },
+  { key: 'Security' as Discipline, title: 'Security', body: 'Reconnaissance that runs in the browser and refuses to invent a result.' },
+  { key: 'Directory' as Discipline, title: 'Directory', body: 'A curated index where every entry was opened and dated by a person.' },
+  { key: 'Agents' as Discipline, title: 'Agent tooling', body: 'Frameworks that give a terminal agent structure, or point it at another provider.' },
+  { key: 'Desktop' as Discipline, title: 'Desktop', body: 'Small Windows programs that do one narrow thing and say what they do not do.' },
+  { key: 'Music' as Discipline, title: 'Music', body: 'A personal listening application.' },
+];
+
+const count = projects.length;
+const licences = [...new Set(projects.map((p) => p.license))].filter((l) => l !== 'Not declared');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Projects by Zynu',
+  description: `Every open-source project published under github.com/izynu, ${count} in total.`,
+  url: 'https://izynu.github.io/projects/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: `https://izynu.github.io/projects/${p.slug}/`,
+    })),
+  },
+};
+---
+
+<Layout
+  title="Projects"
+  description={`${count} open-source projects by Zynu: research, design, colour, type, frontend, security, agent tooling and desktop software. Every one is public on GitHub.`}
+  image="/og/projects.png"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" data-enter>Projects</span>
+      <h1 data-enter style="--enter-delay: 1">Everything I have built in public.</h1>
+      <div class="page-head__meta" data-enter style="--enter-delay: 2">
+        <p class="page-head__lede">
+          {count} repositories, each with documentation, a licence and a stated set of limits. Every
+          project below is on GitHub, and every claim on its page can be checked against the source.
+        </p>
+        <dl class="counts">
+          <div>
+            <dt>Projects</dt>
+            <dd class="num">{count}</dd>
+          </div>
+          <div>
+            <dt>Licences</dt>
+            <dd class="num">{licences.length}</dd>
+          </div>
+          <div>
+            <dt>Tracked</dt>
+            <dd class="num">0</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="jump" aria-label="Jump to a category">
+      {
+        sections.map((s) => (
+          <a href={`#${s.key.toLowerCase()}`}>
+            {s.title}
+            <span class="num">{byDiscipline.get(s.key)?.length ?? 0}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="container ledger">
+    {
+      sections.map((section) => {
+        const keys = [section.key, ...(section.also ?? [])];
+        const items = keys.flatMap((k) => byDiscipline.get(k) ?? []);
+        return (
+          <section class="cat" id={section.key.toLowerCase()} data-reveal>
+            <div class="cat__head">
+              <span
+                class="cat__dot"
+                style={`--dot: ${disciplineColors[section.key].light}`}
+                data-dot-light={disciplineColors[section.key].light}
+                data-dot-dark={disciplineColors[section.key].dark}
+                aria-hidden="true"
+              />
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
+            </div>
+            <ul class="rows">
+              {items.map((p) => (
+                <li>
+                  <a class="row" href={`/projects/${p.slug}/`}>
+                    <span class="row__name">{p.name}</span>
+                    <span class="row__tag">{p.tagline}</span>
+                    <span class="row__tech mono">{p.tech.slice(0, 2).join(' / ')}</span>
+                    <span class="row__lic">{p.license}</span>
+                    <Icon name="arrow-up-right" size={15} class="row__arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <section class="container note">
+    <div class="note__inner">
+      <h2>How this list is kept</h2>
+      <p>
+        The list is the public repositories under github.com/izynu at the time of writing. This site
+        itself is not counted. Descriptions are taken from each repository's README and its licence
+        file, and each project page records where its facts come from. If a project is archived or
+        removed, its page says so rather than quietly disappearing.
+      </p>
+      <a class="link" href="https://github.com/izynu?tab=repositories" rel="noopener">
+        See the repositories on GitHub <Icon name="external" size={13} />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    margin-top: var(--s-4);
+  }
+
+  .page-head__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: var(--s-6);
+    align-items: end;
+    margin-top: var(--s-5);
+  }
+
+  .page-head__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .counts {
+    display: flex;
+    gap: var(--s-5);
+    margin: 0;
+  }
+
+  .counts > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .counts dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .counts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .jump {
+    position: sticky;
+    top: 4.6rem;
+    z-index: calc(var(--z-nav) - 2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+    margin-top: var(--s-4);
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--r-lg);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 18px 44px -34px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .jump a span {
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+  }
+
+  .jump a:hover {
+    color: var(--accent);
+  }
+
+  .ledger {
+    padding-top: var(--s-7);
+  }
+
+  .cat {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--s-6);
+    padding-block: var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat:first-child {
+    padding-top: 0;
+  }
+
+  .cat__head {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+
+  .cat__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot) 22%, transparent);
+    margin-bottom: var(--s-2);
+  }
+
+  :global(:root[data-theme='dark']) .cat__dot {
+    background: var(--dot-dark);
+  }
+
+  .cat__head h2 {
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+
+  .cat__head p {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    line-height: 1.55;
+    max-width: 26ch;
+  }
+
+  .rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .rows li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) auto auto auto;
+    align-items: baseline;
+    gap: var(--s-4);
+    margin-inline: -0.8rem;
+    padding: var(--s-4) 0.8rem;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .row:hover {
+    background: var(--glass-bg-soft);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .row__name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  .row__tag {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.5;
+    padding-right: var(--s-4);
+  }
+
+  .row__tech,
+  .row__lic {
+    font-size: 0.74rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+  }
+
+  .row__arrow {
+    color: var(--ink-3);
+    transition: transform var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+
+  .row:hover .row__arrow {
+    transform: translate(2px, -2px);
+    color: var(--accent);
+  }
+
+  .note {
+    padding-block: var(--s-8);
+  }
+
+  .note__inner {
+    max-width: 44rem;
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .note h2 {
+    font-size: var(--step-2);
+  }
+
+  .note p {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .page-head__meta {
+      grid-template-columns: 1fr;
+    }
+    .cat {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+    .cat__head p {
+      max-width: 42ch;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'name arrow'
+        'tag tag'
+        'tech lic';
+      row-gap: 0.35rem;
+      align-items: center;
+    }
+    .row__name {
+      grid-area: name;
+    }
+    .row__arrow {
+      grid-area: arrow;
+    }
+    .row__tag {
+      grid-area: tag;
+      padding-right: 0;
+    }
+    .row__tech {
+      grid-area: tech;
+    }
+    .row__lic {
+      grid-area: lic;
+    }
+  }
+</style>

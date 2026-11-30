@@ -1,0 +1,491 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const updated = '30 November 2026';
+
+const sections = [
+  { id: 'agreement', title: 'Agreement' },
+  { id: 'using-the-site', title: 'Using the site' },
+  { id: 'software-and-licences', title: 'Software and its licences' },
+  { id: 'accuracy', title: 'Accuracy' },
+  { id: 'third-party-tools', title: 'Third-party tools' },
+  { id: 'external-links', title: 'External links' },
+  { id: 'availability', title: 'Availability' },
+  { id: 'liability', title: 'Liability' },
+  { id: 'copyright', title: 'Copyright and content licence' },
+  { id: 'governing-law', title: 'Governing law' },
+  { id: 'changes', title: 'Changes to these terms' },
+];
+
+const licences = [
+  { name: 'Arguo', licence: 'Apache-2.0', href: 'https://github.com/izynu/arguo' },
+  { name: 'Arvona', licence: 'MIT', href: 'https://github.com/izynu/arvona' },
+  { name: 'Chromary', licence: 'MIT', href: 'https://github.com/izynu/chromary' },
+  { name: 'Fontlore', licence: 'MIT', href: 'https://github.com/izynu/fontlore' },
+  { name: 'Ocellus', licence: 'MIT', href: 'https://github.com/izynu/ocellus' },
+  { name: 'Ochrelle', licence: 'MIT', href: 'https://github.com/izynu/ochrelle' },
+  { name: 'Weftline', licence: 'MIT', href: 'https://github.com/izynu/Weftline' },
+  { name: 'ZyRompts', licence: 'MIT', href: 'https://github.com/izynu/ZyRompts' },
+  { name: 'Zycord', licence: 'MIT', href: 'https://github.com/izynu/zycord' },
+  { name: 'Lanthorn', licence: 'GPL-3.0', href: 'https://github.com/izynu/Lanthorn' },
+  { name: 'Zycord Client', licence: 'GPL-3.0', href: 'https://github.com/izynu/Zycord-Client' },
+  { name: 'Zynu-Claude', licence: 'GPL-3.0', href: 'https://github.com/izynu/Zynu-Claude' },
+  { name: 'ZoneVaz', licence: 'No licence declared', href: 'https://github.com/izynu/ZoneVaz' },
+];
+---
+
+<Layout
+  title="Terms and conditions"
+  description="The terms that cover use of izynu.github.io, and where each project's own licence applies instead."
+>
+  <header class="doc-head">
+    <div class="container">
+      <div class="doc-head__inner">
+        <span class="eyebrow" data-enter>Legal</span>
+        <h1 data-enter style="--enter-delay: 1">Terms and conditions</h1>
+        <p class="doc-head__standfirst" data-enter style="--enter-delay: 2">
+          These terms cover your use of this site. The software described here is distributed
+          through GitHub, and each project's own licence governs the code itself.
+        </p>
+        <p class="doc-head__meta mono" data-enter style="--enter-delay: 3">
+          Last updated <time datetime="2026-11-30">{updated}</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container doc-grid">
+    <aside class="doc-aside">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label mono">On this page</p>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="doc-body">
+      <div class="summary" data-reveal>
+        <p class="summary__label mono">In short</p>
+        <ul>
+          <li>Read, link to and quote this site with attribution. Do not attack it or copy it as your own.</li>
+          <li>The code is on GitHub, under the licence printed in each repository.</li>
+          <li>Some projects rely on services that do not endorse them. That risk is yours to weigh.</li>
+          <li>The site is provided as it is, with no guarantee of availability.</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        <h2 id="agreement">
+          <span class="sec-num" aria-hidden="true">01</span>Agreement
+        </h2>
+        <p>
+          By using izynu.github.io you accept these terms. If you do not accept them, stop using the
+          site. The site is run by Zynu, an individual based in India.
+        </p>
+
+        <h2 id="using-the-site">
+          <span class="sec-num" aria-hidden="true">02</span>Using the site
+        </h2>
+        <p>
+          You may read, link to and quote from this site. You agree not to:
+        </p>
+        <ul>
+          <li>Attempt to gain unauthorised access to the host, the repository or any part of the site.</li>
+          <li>Send automated requests at a volume that degrades the service for others.</li>
+          <li>Use the site in a way that breaks the law that applies to you.</li>
+          <li>Present copied content as your own, which would also breach the content licence below.</li>
+        </ul>
+
+        <h2 id="software-and-licences">
+          <span class="sec-num" aria-hidden="true">03</span>Software and its licences
+        </h2>
+        <p>
+          The software described on this site is not distributed by this site. Downloads and source
+          come from GitHub. Each project carries its own licence, and that licence, not these terms,
+          governs what you may do with the code:
+        </p>
+      </div>
+
+      <div class="licence-table-wrap" data-reveal>
+        <table class="licence-table">
+          <caption class="visually-hidden">Project licences</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Licence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              licences.map((l) => (
+                <tr>
+                  <th scope="row">
+                    <a href={l.href} rel="noopener">{l.name}</a>
+                  </th>
+                  <td class="mono">{l.licence}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p>
+          Where a sentence on this site and a project's licence disagree, the licence in the
+          repository is the one that applies.
+        </p>
+
+        <h2 id="accuracy">
+          <span class="sec-num" aria-hidden="true">04</span>Accuracy
+        </h2>
+        <p>
+          The site aims to state each project accurately and to name its limits. Software changes,
+          and a page can fall behind. Treat the repository and its changelog as the current source.
+          If a page is wrong, report it at
+          <a href="https://github.com/izynu/izynu.github.io/issues" rel="noopener">the site repository</a>
+          and it will be corrected.
+        </p>
+
+        <h2 id="third-party-tools">
+          <span class="sec-num" aria-hidden="true">05</span>Third-party tools
+        </h2>
+        <p>
+          Some projects interact with services that do not endorse them. Zycord and Zycord Client
+          are clear examples: neither is a use Discord has documented or endorsed. Quest progress
+          obtained through Zycord can be removed, and Discord can take action against accounts that
+          use it. Zycord Client patches the installed Discord application, which Discord's terms do
+          not provide for. These projects exist, and this site describes them, but it does not make
+          either practice safe. The risk of using any project described here rests with you.
+        </p>
+
+        <h2 id="external-links">
+          <span class="sec-num" aria-hidden="true">06</span>External links
+        </h2>
+        <p>
+          Links to other websites, including GitHub, LinkedIn, X, Reddit, YouTube, Facebook and the
+          per-project sites on this domain, are provided for convenience. Their content,
+          availability and terms are not controlled by this site.
+        </p>
+
+        <h2 id="availability">
+          <span class="sec-num" aria-hidden="true">07</span>Availability
+        </h2>
+        <p>
+          The site is provided as it is. It may be changed, taken offline or moved at any time
+          without notice. No guarantee is made that it will be available or free of errors.
+        </p>
+
+        <h2 id="liability">
+          <span class="sec-num" aria-hidden="true">08</span>Liability
+        </h2>
+        <p>
+          To the extent the law allows, the site and its operator are not liable for any loss
+          arising from your use of the site or of any software it describes. Nothing in these terms
+          limits liability that cannot be limited by law.
+        </p>
+
+        <h2 id="copyright">
+          <span class="sec-num" aria-hidden="true">09</span>Copyright and content licence
+        </h2>
+        <p>
+          Written content on this site is licensed under
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
+          You may reuse it with attribution to izynu.github.io. Project names, logos and trademarks
+          belong to their respective owners. The site's own name, Zynu, and the mark used in the
+          header are not covered by that licence.
+        </p>
+
+        <h2 id="governing-law">
+          <span class="sec-num" aria-hidden="true">10</span>Governing law
+        </h2>
+        <p>
+          These terms are governed by the laws of India. Disputes fall to the courts that have
+          jurisdiction where the operator of the site is resident.
+        </p>
+
+        <h2 id="changes">
+          <span class="sec-num" aria-hidden="true">11</span>Changes to these terms
+        </h2>
+        <p>
+          These terms may be updated. The date at the top of this page shows when they last changed,
+          and continuing to use the site after a change means you accept the new terms.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .doc-head {
+    padding-block: clamp(3rem, 7vw, 5rem) var(--s-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-head__inner {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 48rem;
+  }
+
+  .doc-head h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+  }
+
+  .doc-head__standfirst {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .doc-head__meta {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    margin-top: var(--s-2);
+  }
+
+  .doc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 42rem);
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: var(--s-7) var(--s-8);
+  }
+
+  .doc-aside {
+    position: relative;
+  }
+
+  .toc {
+    position: sticky;
+    top: 6rem;
+    padding: var(--s-4) var(--s-4) var(--s-4) var(--s-3);
+    background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
+    backdrop-filter: blur(16px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 18px 40px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .toc__label {
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: var(--s-3);
+  }
+
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc a {
+    display: block;
+    padding-block: 0.18rem;
+    padding-left: var(--s-3);
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-left: 1px solid transparent;
+    margin-left: -1px;
+    transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+  }
+
+  .toc a:hover {
+    color: var(--ink);
+    border-left-color: var(--accent);
+  }
+
+  .doc-body {
+    min-width: 0;
+    max-width: var(--measure-wide);
+    padding: clamp(1.5rem, 3.4vw, 2.75rem);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-lg);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 30px 70px -44px rgba(0, 0, 0, 0.85);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .doc-body {
+      background: var(--paper-raised);
+    }
+  }
+
+  .summary {
+    position: relative;
+    border: 1px solid var(--glass-edge);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--r-md);
+    background: linear-gradient(168deg, var(--glass-bg-soft), var(--glass-bg-strong));
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 20px 44px -32px rgba(0, 0, 0, 0.85);
+    padding: var(--s-5);
+    margin-bottom: var(--s-7);
+    max-width: 100%;
+  }
+
+  .summary__label {
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--s-3);
+  }
+
+  .summary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .summary li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .summary li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.42rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .sec-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .prose h2 {
+    scroll-margin-top: 6rem;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .prose > h2:first-of-type {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .licence-table-wrap {
+    max-width: 100%;
+    margin-block: var(--s-5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--glass-bg-soft);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+  }
+
+  .licence-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  .licence-table th,
+  .licence-table td {
+    text-align: left;
+    padding: 0.7rem var(--s-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .licence-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: color-mix(in oklab, var(--paper-sunk) 70%, transparent);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .licence-table tbody th {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .licence-table tbody th a {
+    display: inline-block;
+    padding-block: 0.2rem;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-1) var(--ease-out);
+  }
+
+  .licence-table tbody th a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .licence-table tbody td {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .licence-table tbody tr:last-child th,
+  .licence-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .licence-table tbody tr:nth-child(even) {
+    background: color-mix(in oklab, var(--paper-sunk) 36%, transparent);
+  }
+
+  @media (max-width: 900px) {
+    .doc-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    .doc-aside {
+      display: none;
+    }
+
+    .doc-body {
+      padding: var(--s-5);
+    }
+  }
+</style>
