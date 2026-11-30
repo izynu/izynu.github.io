@@ -9,7 +9,7 @@ language: HTML
 year: "2026"
 repo: https://github.com/izynu/chromary
 docs: https://izynu.github.io/chromary/
-demo: https://izynu.github.io/chromary/web/lab.html
+demo: https://izynu.github.io/chromary/lab.html
 order: 4
 facts:
   - label: Deep-dive guides
