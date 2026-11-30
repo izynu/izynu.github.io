@@ -7,3 +7,6 @@ dist/
 .DS_Store
 *.log
 *.tmp.*
+
+# stray local checkouts
+zycord-verify/

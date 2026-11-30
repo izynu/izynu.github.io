@@ -1,6 +1,28 @@
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const root = document.documentElement;
+
+  let toggle: HTMLButtonElement | null = null;
+  let burger: HTMLButtonElement | null = null;
+  let menu: HTMLElement | null = null;
+  let openIcon: Element | null = null;
+  let closeIcon: Element | null = null;
+
+  /*
+   * The client router replaces the header on every navigation, so every
+   * listener here is attached to the current elements and re-attached after
+   * a swap rather than captured once at load.
+   */
+  const bind = () => {
+    toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    burger = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    openIcon = burger?.querySelector('[data-icon-open]') ?? null;
+    closeIcon = burger?.querySelector('[data-icon-close]') ?? null;
+
+    toggle?.addEventListener('click', onToggleClick);
+    burger?.addEventListener('click', onBurgerClick);
+    sync();
+  };
 
   const sync = () => {
     const dark = root.dataset.theme === 'dark';
@@ -10,9 +32,8 @@
       .querySelector('meta[data-theme-color]')
       ?.setAttribute('content', dark ? '#0b0c0e' : '#f4f1ec');
   };
-  sync();
 
-  toggle?.addEventListener('click', () => {
+  const onToggleClick = () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try {
@@ -21,32 +42,28 @@
       /* storage may be unavailable; the choice still applies for this page */
     }
     sync();
-  });
-
-  const burger = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
-  const openIcon = burger?.querySelector('[data-icon-open]');
-  const closeIcon = burger?.querySelector('[data-icon-close]');
+  };
 
   const setMenu = (open: boolean) => {
     if (!menu || !burger) return;
     if (open) menu.hidden = false;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (openIcon) openIcon.toggleAttribute('hidden', open);
-    if (closeIcon) closeIcon.toggleAttribute('hidden', !open);
+    openIcon?.toggleAttribute('hidden', open);
+    closeIcon?.toggleAttribute('hidden', !open);
     document.body.style.overflow = open ? 'hidden' : '';
-    requestAnimationFrame(() => menu.setAttribute('data-open', String(open)));
+    requestAnimationFrame(() => menu?.setAttribute('data-open', String(open)));
     if (!open) {
+      const closing = menu;
       setTimeout(() => {
-        menu.hidden = true;
+        closing.hidden = true;
       }, 200);
     }
   };
 
-  burger?.addEventListener('click', () => {
-    setMenu(burger.getAttribute('aria-expanded') !== 'true');
-  });
+  const onBurgerClick = () => {
+    setMenu(burger?.getAttribute('aria-expanded') !== 'true');
+  };
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu?.dataset.open === 'true') {
@@ -55,11 +72,26 @@
     }
   });
 
-  matchMedia('(min-width: 880px)').addEventListener('change', (e) => {
-    if (e.matches) setMenu(false);
+  matchMedia('(min-width: 880px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false);
   });
 
   document.addEventListener('astro:after-swap', () => {
+    /* The router can drop the attribute from <html>; restore the chosen theme. */
+    try {
+      const stored = localStorage.getItem('zynu-theme');
+      root.dataset.theme = stored === 'light' ? 'light' : 'dark';
+    } catch {
+      root.dataset.theme = 'dark';
+    }
     document.body.style.overflow = '';
+    menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    if (menu) {
+      menu.hidden = true;
+      menu.setAttribute('data-open', 'false');
+    }
   });
+
+  document.addEventListener('astro:page-load', bind);
+  bind();
 </script>

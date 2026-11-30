@@ -81,57 +81,115 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
 </Base>
 
 <script>
-  const header = document.querySelector<HTMLElement>('[data-site-head]');
-  const progress = document.querySelector<HTMLElement>('[data-progress]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  type Cleanup = () => void;
 
-  const onScroll = () => {
-    const y = window.scrollY;
-    header?.classList.toggle('is-scrolled', y > 8);
+  const init = (): Cleanup => {
+    const header = document.querySelector<HTMLElement>('[data-site-head]');
+    const progress = document.querySelector<HTMLElement>('[data-progress]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(y / max, 1) : 0;
-      progress.style.setProperty('--progress', String(ratio));
-      progress.dataset.visible = y > 480 && ratio < 0.995 ? 'true' : 'false';
-    }
-  };
-  onScroll();
-  addEventListener('scroll', onScroll, { passive: true });
+    const onScroll = () => {
+      const y = window.scrollY;
+      header?.classList.toggle('is-scrolled', y > 8);
 
-  const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-  const revealAll = () => revealEls.forEach((el) => el.classList.add('is-revealed'));
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(y / max, 1) : 0;
+        progress.style.setProperty('--progress', String(ratio));
+        progress.dataset.visible = y > 480 && ratio < 0.995 ? 'true' : 'false';
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-  if (reduce.matches || !('IntersectionObserver' in window)) {
-    revealAll();
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            io.unobserve(entry.target);
+    /*
+     * A reveal must never be able to hide content permanently. The hidden
+     * state is only switched on here, at runtime, and a failsafe shows
+     * anything still hidden once the page has settled.
+     */
+    const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+    const show = (el: Element) => el.classList.add('is-revealed');
+    const revealAll = () => revealEls.forEach(show);
+    const hasObserver = 'IntersectionObserver' in window;
+    if (!hasObserver) revealAll();
+
+    document.documentElement.setAttribute('data-reveal-ready', '');
+
+    let io: IntersectionObserver | undefined;
+    if (hasObserver) {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              show(entry.target);
+              io?.unobserve(entry.target);
+            }
           }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  }
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
+      );
+      revealEls.forEach((el) => io?.observe(el));
+    }
 
-  if (!reduce.matches && matchMedia('(hover: hover)').matches) {
-    document.addEventListener(
-      'pointermove',
-      (event) => {
-        const card = (event.target as Element | null)?.closest<HTMLElement>('.project-card');
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-      },
-      { passive: true }
-    );
-  }
+    /* Show only what is in view if the observer has not reported by now. */
+    const failsafe = window.setTimeout(() => {
+      const vh = window.innerHeight;
+      for (const el of revealEls) {
+        if (el.classList.contains('is-revealed')) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top < vh) show(el);
+      }
+    }, 1400);
+
+    const onPointerMove = (event: PointerEvent) => {
+      const card = (event.target as Element | null)?.closest<HTMLElement>('.project-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    };
+
+    const hover = !reduce.matches && matchMedia('(hover: hover)').matches;
+    if (hover) document.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(failsafe);
+      io?.disconnect();
+      if (hover) document.removeEventListener('pointermove', onPointerMove);
+    };
+  };
+
+  /*
+   * This module is evaluated once per full load; the client router swaps page
+   * regions without re-running it. It initialises immediately and re-initialises
+   * after each navigation, tearing down the previous run first.
+   */
+  let teardown: Cleanup | undefined;
+
+  const start = () => {
+    teardown?.();
+    document.querySelector<HTMLElement>('[data-site-head]')?.classList.remove('is-scrolled');
+    teardown = init();
+  };
+
+  start();
+
+  /*
+   * The router fires page-load once for the initial page as well, after this
+   * module has already run, so the first event must not restart the work. Every
+   * later event is a real navigation.
+   */
+  let firstPageLoad = true;
+  document.addEventListener('astro:page-load', () => {
+    if (firstPageLoad) {
+      firstPageLoad = false;
+      return;
+    }
+    /* A new page starts at its top, not at the previous page's scroll offset. */
+    window.scrollTo(0, 0);
+    start();
+  });
 </script>
 
 <style is:global>
@@ -145,8 +203,8 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
 
   .site-head.is-scrolled {
     background: var(--glass-bg-strong);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 1px 0 var(--line),
       0 20px 44px -30px rgba(0, 0, 0, 0.9);
   }

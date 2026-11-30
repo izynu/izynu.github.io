@@ -1,8 +1,11 @@
 /* Motion layer. Reveals are opt-in via data attributes; reduced motion is respected. */
 
 @layer components {
-  /* Scroll reveal: starts slightly low and dim, settles once */
-  [data-reveal] {
+  /*
+   * Scroll reveal is an enhancement: the hidden state is switched on at runtime
+   * by the page script, so content is never invisible without it.
+   */
+  html[data-reveal-ready] [data-reveal] {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
     transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out);
@@ -10,11 +13,8 @@
   }
 
   /* Once revealed, stop promoting the layer: a promoted layer drops backdrop-filter */
-  [data-reveal].is-revealed {
+  html[data-reveal-ready] [data-reveal].is-revealed {
     will-change: auto;
-  }
-
-  [data-reveal].is-revealed {
     opacity: 1;
     transform: none;
   }
