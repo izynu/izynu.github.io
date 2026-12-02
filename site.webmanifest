@@ -1,0 +1,14 @@
+{
+  "name": "Zynu",
+  "short_name": "Zynu",
+  "description": "Zynu is an ethical hacker and cybersecurity enthusiast who builds open-source security, research and data tools, and studies management through a BBA in Entrepreneurship.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
