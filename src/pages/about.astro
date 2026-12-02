@@ -32,7 +32,11 @@ const principles = [
 const stack = [
   {
     group: 'Languages',
-    items: ['TypeScript', 'Python', 'Shell', 'PowerShell', 'C#', 'PHP', 'HTML and CSS'],
+    items: ['Python', 'TypeScript', 'Shell', 'PowerShell', 'C#', 'PHP', 'HTML and CSS'],
+  },
+  {
+    group: 'Security',
+    items: ['web reconnaissance', 'DNS and certificate transparency', 'HTTP header analysis', 'email policy records (SPF, DMARC)'],
   },
   {
     group: 'Frontend',
@@ -44,7 +48,7 @@ const stack = [
   },
   {
     group: 'Packaging',
-    items: ['Windows executables', 'NSIS installers', 'PyPI', 'single-file releases'],
+    items: ['Windows executables', 'NSIS and Inno Setup installers', 'PyPI', 'single-file releases'],
   },
 ];
 
@@ -64,17 +68,22 @@ const jsonLd = [
     name: site.name,
     alternateName: site.handle,
     url: site.url,
+    email: `mailto:${site.email}`,
+    jobTitle: 'Ethical Hacker',
     description:
-      'Developer building open-source tools for research, design and the web, and a BBA Entrepreneurship student.',
+      'Ethical hacker and cybersecurity enthusiast building open-source security, research and design tools, and a BBA Entrepreneurship student.',
     knowsAbout: [
+      'Ethical hacking',
+      'Cybersecurity',
+      'Security reconnaissance',
       'Software development',
       'Open-source software',
       'AI agent skills',
       'Design systems',
       'Colour and typography',
       'Web accessibility',
-      'Browser security reconnaissance',
       'Entrepreneurship',
+      'Management',
     ],
     sameAs: socials.map((s) => s.href),
   },
@@ -84,17 +93,18 @@ const jsonLd = [
 <Layout
   image="/og/about.png"
   title="About"
-  description="Zynu is a developer in India who builds open-source tools for research, design and the web, and studies for a BBA in Entrepreneurship."
+  description="Zynu is an ethical hacker and cybersecurity enthusiast in India who builds open-source security, research and design tools, and studies for a BBA in Entrepreneurship."
   type="profile"
   jsonLd={jsonLd}
 >
   <header class="page-head">
     <div class="container">
       <span class="eyebrow" data-enter>About</span>
-      <h1 data-enter style="--enter-delay: 1">I build tools that show their work.</h1>
+      <h1 data-enter style="--enter-delay: 1">I break things to see how they hold up.</h1>
       <p class="page-head__lede" data-enter style="--enter-delay: 2">
-        A developer in India, working in public. I make open-source software that keeps its evidence
-        close, and I study business through a BBA specialising in Entrepreneurship.
+        An ethical hacker and cybersecurity enthusiast in India, working in public. I look at systems
+        the way an attacker would, build open-source tools that keep their evidence close, and study
+        management through a BBA in Entrepreneurship.
       </p>
     </div>
   </header>
@@ -103,23 +113,27 @@ const jsonLd = [
     <div class="split">
       <div class="split__label">
         <span class="eyebrow">The short version</span>
+        <a class="link split__resume" href="/resume/">
+          Read the resume <Icon name="arrow-right" size={13} />
+        </a>
       </div>
       <div class="prose split__body">
         <p>
-          Most of what I build starts from one frustration: software that states a result and leaves
-          you no way to check it. A research report with no traceable sources. A colour suggestion
-          with no contrast figure. A font shortlist that does not say where the licence information
-          came from. Each of those can be fixed by keeping the evidence beside the answer, and that
-          idea runs through the projects here.
+          Security work taught me the habit the rest of this site runs on: trust the record, not the
+          claim. A server says it sets a security header, so read the header. A certificate was
+          issued, so look it up in the transparency logs. A domain says how mail from it should be
+          handled, so read the policy record. Anything that cannot be observed is not evidence, and a
+          check that could not run is not a pass.
         </p>
         <p>
-          Arguo is a research toolkit that assembles a ledger of sources, passages and claims, then
-          audits its own citations before it writes a report. Ocellus is a website audit console that
-          refuses to invent a value a public record did not return; a check that cannot run is
-          removed from the score rather than counted as a pass. Chromary and Fontlore turn colour and
-          typography into data with URLs attached, so a design decision can be inspected instead of
-          argued over. Across {total} public repositories, the common thread is the same: the claim
-          and the thing that supports it travel together.
+          I bring that habit to software as well. Arguo is a research toolkit that assembles a ledger
+          of sources, passages and claims, then audits its own citations before it writes a report.
+          Ocellus is a website audit console that refuses to invent a value a public record did not
+          return. ZyVault keeps each imported file byte for byte and computes its figures with exact
+          decimals. Chromary and Fontlore turn colour and typography into data with URLs attached, so
+          a design decision can be inspected instead of argued over. Across {total} public
+          repositories, the common thread is the same: the claim and the thing that supports it
+          travel together.
         </p>
         <p>
           Alongside the code, I am studying for a BBA with a specialisation in Entrepreneurship. The
@@ -130,9 +144,10 @@ const jsonLd = [
           questions is a hobby; a project that answers them is something another person can rely on.
         </p>
         <p>
-          The two halves feed each other. The business course makes me ask whether a tool should
-          exist and who will use it. The engineering makes me ask whether a business claim can be
-          tested. I try to answer both in public, with the repository and the changelog as the record.
+          The three halves feed each other. Security keeps me honest about what a system can be shown
+          to do. The business course makes me ask whether a tool should exist and who will use it. The
+          engineering makes me ask whether a claim can be tested. I try to answer all three in public,
+          with the repository and the changelog as the record.
         </p>
       </div>
     </div>
@@ -255,7 +270,8 @@ const jsonLd = [
         <h2 class="elsewhere__title">Find me on these networks.</h2>
         <p class="elsewhere__body">
           GitHub is the best place to reach me about a project. Open an issue and include what you
-          saw; a correction with evidence gets handled first.
+          saw; a correction with evidence gets handled first. For work and collaboration, write to
+          <a href="mailto:zynuhere@gmail.com">zynuhere@gmail.com</a>.
         </p>
       </div>
       <ul class="socials">
@@ -309,8 +325,15 @@ const jsonLd = [
 
   .split__label {
     position: sticky;
-    top: 6.5rem;
+    top: 5.4rem;
     align-self: start;
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+
+  .split__resume {
+    font-size: var(--step--1);
   }
 
   .split__body p:first-child {

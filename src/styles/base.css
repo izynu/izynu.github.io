@@ -61,6 +61,16 @@
     letter-spacing: -0.008em;
   }
 
+  /* Long words in a narrow column wrap instead of pushing the page sideways */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dd {
+    overflow-wrap: break-word;
+  }
+
   p,
   li {
     text-wrap: pretty;
@@ -296,6 +306,22 @@
     color: var(--accent-2);
   }
 
+  /* Page-opening header shared by every inner page, so heads cannot drift apart */
+  .page-head,
+  .doc-head {
+    padding-block: clamp(2.4rem, 4.6vw, 3.75rem) var(--s-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-head h1,
+  .doc-head h1 {
+    font-size: clamp(2.2rem, 4.8vw, 3.7rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-top: var(--s-3);
+  }
+
   .lead {
     font-family: var(--font-serif);
     font-size: var(--step-2);
@@ -329,3 +355,75 @@
     margin-top: var(--flow, 1rem);
   }
 }
+
+/* Print: what is on screen reads as a plain document on paper */
+@media print {
+  /* The dark theme's light ink would print invisibly, so force the paper palette */
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --paper: #ffffff;
+    --paper-raised: #ffffff;
+    --paper-sunk: #f2f2f2;
+    --paper-float: #ffffff;
+    --ink: #111111;
+    --ink-2: #222222;
+    --ink-3: #444444;
+    --ink-inverse: #ffffff;
+    --line: rgba(0, 0, 0, 0.18);
+    --line-strong: rgba(0, 0, 0, 0.35);
+    --border: rgba(0, 0, 0, 0.18);
+    --glass-bg: #ffffff;
+    --glass-bg-strong: #ffffff;
+    --glass-bg-soft: #ffffff;
+    --glass-border: rgba(0, 0, 0, 0.2);
+    --glass-edge: rgba(0, 0, 0, 0.2);
+    --glass-sheen: transparent;
+    --accent: #7a3f0c;
+    --accent-2: #1c4a46;
+    --ochre-700: #7a3f0c;
+    --ochre-600: #8a4b16;
+    --teal-700: #1c4a46;
+    --teal-800: #1c4a46;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  .site-head,
+  .footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    display: block;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  [data-reveal],
+  [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+}
+

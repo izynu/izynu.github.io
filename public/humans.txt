@@ -1,0 +1,10 @@
+/* TEXT */
+Zynu
+Ethical Hacker - Cybersecurity Enthusiast - Creative Problem Solver - Management Student
+
+/* SITE */
+Last update: 2026-12-02
+Language: English
+Standards: HTML5, CSS, WCAG 2.2 AA
+Components: Astro, hand-written CSS, inline SVG
+Software: GitHub Pages, Node.js, VS Code

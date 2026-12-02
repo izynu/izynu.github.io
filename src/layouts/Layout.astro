@@ -24,19 +24,25 @@ const { title, description, image, type = 'website', noindex = false, publishedA
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.name,
   alternateName: site.handle,
   url: site.url,
-  jobTitle: 'Developer',
+  email: `mailto:${site.email}`,
+  jobTitle: 'Ethical Hacker',
   description: site.description,
   knowsAbout: [
+    'Ethical hacking',
+    'Cybersecurity',
+    'Security reconnaissance',
+    'Vulnerability assessment',
     'Software development',
     'Open-source software',
     'Artificial intelligence agents',
     'Web accessibility',
     'Design systems',
     'Entrepreneurship',
-    'Business development',
+    'Management',
   ],
   sameAs: [
     'https://github.com/izynu',
@@ -126,20 +132,28 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
             }
           }
         },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
+        /*
+         * The generous top margin reveals anything the reader has scrolled
+         * past, which covers a scrollbar drag or an End key jump that skips
+         * a block entirely. Without it a skipped block stays at zero opacity
+         * forever, which reads as a blank page.
+         */
+        { rootMargin: '120% 0px -6% 0px', threshold: 0.01 }
       );
       revealEls.forEach((el) => io?.observe(el));
     }
 
     /* Show only what is in view if the observer has not reported by now. */
-    const failsafe = window.setTimeout(() => {
+    const showPassed = () => {
       const vh = window.innerHeight;
       for (const el of revealEls) {
         if (el.classList.contains('is-revealed')) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top < vh) show(el);
+        if (el.getBoundingClientRect().top < vh) show(el);
       }
-    }, 1400);
+    };
+
+    const failsafe = window.setTimeout(showPassed, 1400);
+    window.addEventListener('resize', showPassed, { passive: true });
 
     const onPointerMove = (event: PointerEvent) => {
       const card = (event.target as Element | null)?.closest<HTMLElement>('.project-card');
@@ -154,6 +168,7 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', showPassed);
       window.clearTimeout(failsafe);
       io?.disconnect();
       if (hover) document.removeEventListener('pointermove', onPointerMove);
@@ -178,18 +193,60 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
   /*
    * The router fires page-load once for the initial page as well, after this
    * module has already run, so the first event must not restart the work. Every
-   * later event is a real navigation.
+   * later event is a real navigation. after-swap is listened to as well, because
+   * a module that ran on the previous page can miss the next page's page-load.
    */
   let firstPageLoad = true;
+  let boundTo: Element | null = document.querySelector('main');
+
+  /*
+   * Instant, not smooth: a smooth scroll started while the page transition is
+   * still running is dropped, which left in-page anchors such as
+   * /about/#how-i-work sitting at the top of the page.
+   */
+  const land = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+    else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const startIfPageChanged = () => {
+    const current = document.querySelector('main');
+    if (current === boundTo) return;
+    boundTo = current;
+    /* A new page starts at its top, or at the section it linked to. */
+    land();
+
+    /*
+     * Re-land once after the swap settles, for anchors whose target height
+     * changes as fonts and images load. Any sign that the reader has started
+     * moving cancels it, so the second landing never pulls them back.
+     */
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+    };
+    const opts = { passive: true, once: true } as AddEventListenerOptions;
+    window.addEventListener('wheel', cancel, opts);
+    window.addEventListener('touchstart', cancel, opts);
+    window.addEventListener('keydown', cancel, opts);
+    window.setTimeout(() => {
+      if (!cancelled) land();
+    }, 300);
+
+    start();
+  };
+
   document.addEventListener('astro:page-load', () => {
     if (firstPageLoad) {
       firstPageLoad = false;
       return;
     }
-    /* A new page starts at its top, not at the previous page's scroll offset. */
-    window.scrollTo(0, 0);
-    start();
+    startIfPageChanged();
   });
+
+  document.addEventListener('astro:after-swap', startIfPageChanged);
 </script>
 
 <style is:global>
@@ -204,7 +261,6 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd]
   .site-head.is-scrolled {
     background: var(--glass-bg-strong);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 1px 0 var(--line),
       0 20px 44px -30px rgba(0, 0, 0, 0.9);
   }

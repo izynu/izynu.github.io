@@ -7,8 +7,9 @@ const year = new Date().getFullYear();
   <div class="footer__inner container">
     <div class="footer__brand">
       <a class="footer__name" href="/">Zynu</a>
+      <p class="footer__role mono">Ethical hacker / management student</p>
       <p class="footer__note">
-        Open-source tools for research, design and the web. Built in India.
+        Open-source tools for research, data, design and the web. Built in India.
       </p>
     </div>
 
@@ -17,6 +18,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/projects/">Projects</a></li>
+        <li><a href="/resume/">Resume</a></li>
         <li><a href="/entrepreneurship/">Entrepreneurship</a></li>
         <li><a href="/writing/">Writing</a></li>
       </ul>
@@ -71,7 +73,6 @@ const year = new Date().getFullYear();
       radial-gradient(46rem 26rem at 14% 6%, var(--ambient-ochre), transparent 64%),
       radial-gradient(40rem 24rem at 88% 96%, var(--ambient-teal), transparent 62%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 22%, rgba(12, 14, 16, 0.62));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border-top: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 -30px 60px -50px rgba(0, 0, 0, 0.9);
@@ -82,6 +83,13 @@ const year = new Date().getFullYear();
       radial-gradient(46rem 26rem at 14% 6%, var(--ambient-ochre), transparent 64%),
       radial-gradient(40rem 24rem at 88% 96%, var(--ambient-teal), transparent 62%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.4) 24%, rgba(20, 17, 13, 0.02));
+  }
+
+  .footer__role {
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
   }
 
   /* Specular lip: the bright hairline glass throws along its top edge */

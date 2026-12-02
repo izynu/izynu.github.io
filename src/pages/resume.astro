@@ -1,0 +1,1086 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { socials, site } from '@/data/site';
+
+const updated = '2 December 2026';
+
+const contact = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: 'mail' as const },
+  { label: 'GitHub', value: 'github.com/izynu', href: 'https://github.com/izynu', icon: 'github' as const },
+  { label: 'LinkedIn', value: 'linkedin.com/in/zynu', href: 'https://www.linkedin.com/in/zynu/', icon: 'linkedin' as const },
+  { label: 'X', value: 'x.com/iZynu_', href: 'https://x.com/iZynu_', icon: 'x' as const },
+];
+
+const focus = [
+  'Ethical hacking and security reconnaissance',
+  'Local-first desktop software',
+  'Evidence-first research and design tooling',
+  'Management, product and go-to-market',
+];
+
+const skills = [
+  {
+    group: 'Security',
+    items: ['Web reconnaissance', 'DNS and certificate transparency', 'HTTP header analysis', 'Mail policy records', 'Evidence-based reporting'],
+  },
+  {
+    group: 'Languages',
+    items: ['Python', 'TypeScript', 'JavaScript', 'C#', 'PHP', 'Shell', 'PowerShell', 'SQL'],
+  },
+  {
+    group: 'Platforms',
+    items: ['Astro', 'Next.js', 'PySide6', 'SQLite', 'browser APIs'],
+  },
+  {
+    group: 'Data',
+    items: ['pandas', 'DuckDB', 'Parquet', 'XLSX, DOCX, PDF and PPTX output'],
+  },
+  {
+    group: 'Agent tooling',
+    items: ['Claude Code', 'Agent Skills', 'MCP', 'multi-agent workflows'],
+  },
+  {
+    group: 'Delivery',
+    items: ['PyPI', 'PyInstaller', 'Inno Setup', 'NSIS', 'GitHub Pages'],
+  },
+  {
+    group: 'Design',
+    items: ['WCAG 2.2 AA', 'OKLCH colour', 'type systems'],
+  },
+];
+
+const work = [
+  {
+    name: 'Arguo',
+    role: 'Author and maintainer',
+    kind: 'Open-source research toolkit',
+    stack: 'Python, TypeScript, PyPI, Agent Skills',
+    body: 'A ten-stage research pipeline that keeps a ledger of sources, passages and claims, audits its own citations before writing, and treats insufficient evidence as a valid answer. 167 offline tests and 56 evaluation cases.',
+    href: '/projects/arguo/',
+    license: 'Apache-2.0',
+    version: '1.0.0',
+  },
+  {
+    name: 'Ocellus',
+    role: 'Author and maintainer',
+    kind: 'Browser security console',
+    stack: 'TypeScript, browser APIs, static site',
+    body: 'Thirty-four reconnaissance checks that read a host from DNS, certificate transparency logs, HTTP headers, mail policy and public reputation feeds. Runs entirely client-side, with no backend, account or key.',
+    href: '/projects/ocellus/',
+    license: 'MIT',
+    version: '1.3.0',
+  },
+  {
+    name: 'ZyVault',
+    role: 'Author and maintainer',
+    kind: 'Local-first Windows application',
+    stack: 'Python, PySide6, SQLite, pandas, Inno Setup',
+    body: 'A desktop data vault that previews every file before import, keeps the original byte for byte, and computes analytics with exact decimals. Twelve export formats, eighteen date ranges, a Windows installer, and an uninstaller that never removes data.',
+    href: '/projects/zyvault/',
+    license: 'Custom',
+    version: '1.0.0',
+  },
+  {
+    name: 'Lanthorn',
+    role: 'Author and maintainer',
+    kind: 'Terminal coding agent',
+    stack: 'Python, Shell, PowerShell',
+    body: 'An autonomous coding agent that reads a repository, runs commands and edits files while showing each step. Its network scope lives in a readable file, and its installer also provides the zynu-claude wrapper.',
+    href: '/projects/lanthorn/',
+    license: 'GPL-3.0',
+    version: '1.2.0',
+  },
+  {
+    name: 'Chromary',
+    role: 'Author and maintainer',
+    kind: 'Colour engineering reference',
+    stack: 'HTML, JavaScript, MCP, Agent Skills',
+    body: 'Colour as data a person or a program can check: OKLCH, WCAG and APCA contrast, palettes and gradients, with an MCP server and a playground that loads no dependencies.',
+    href: '/projects/chromary/',
+    license: 'MIT',
+    version: '1.0.0',
+  },
+  {
+    name: 'Ochrelle',
+    role: 'Author and maintainer',
+    kind: 'Design skill library',
+    stack: 'Markdown, CSS, Python',
+    body: 'One skill that decides which visual direction a product needs, and twenty-seven specialists that execute it under WCAG 2.2 AA guardrails.',
+    href: '/projects/ochrelle/',
+    license: 'MIT',
+    version: '2.0.0',
+  },
+];
+
+const also = [
+  { name: 'Fontlore', href: '/projects/fontlore/', what: 'typography decisions with every value sourced' },
+  { name: 'Weftline', href: '/projects/weftline/', what: 'a five-pass frontend method as an installable skill' },
+  { name: 'ZyRompts', href: '/projects/zyrompts/', what: 'one agent workflow rendered to five coding agents' },
+  { name: 'Arvona', href: '/projects/arvona/', what: 'a hand-checked index of free resources' },
+  { name: 'Zycord Client', href: '/projects/zycord-client/', what: 'a plugin layer for the Discord desktop app' },
+  { name: 'Zycord', href: '/projects/zycord/', what: 'a small Windows launcher for one documented case' },
+];
+
+const education = {
+  programme: 'BBA, Entrepreneurship',
+  state: 'In progress',
+  body: 'Course work in opportunity recognition and validation, business models and unit economics, marketing and go-to-market, operations, finance, strategy and leadership. Applied through the projects above: each is planned, documented, licensed and maintained as a product rather than a demo.',
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: 'Resume, Zynu',
+    url: `${site.url}/resume/`,
+    dateModified: '2026-12-02',
+    mainEntity: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    url: `${site.url}/resume/`,
+    email: `mailto:${site.email}`,
+    jobTitle: 'Ethical Hacker',
+    address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    knowsAbout: [
+      'Ethical hacking',
+      'Cybersecurity',
+      'Web reconnaissance',
+      'Python',
+      'TypeScript',
+      'Local-first software',
+      'Entrepreneurship',
+      'Management',
+    ],
+    sameAs: socials.map((s) => s.href),
+  },
+];
+---
+
+<Layout
+  title="Resume"
+  description="Zynu's resume: an ethical hacker and cybersecurity enthusiast who builds open-source security, research and data tools, and studies management through a BBA in Entrepreneurship."
+  image="/og/resume.png"
+  type="profile"
+  jsonLd={jsonLd}
+>
+  <article class="resume">
+    <!-- ===== Header ===== -->
+    <header class="r-head">
+      <div class="container">
+        <div class="r-head__top">
+          <div class="r-head__id">
+            <p class="r-head__kicker mono" data-enter>
+              Ethical hacker
+              <span aria-hidden="true">/</span>
+              Cybersecurity
+              <span aria-hidden="true">/</span>
+              BBA Entrepreneurship
+            </p>
+            <h1 class="r-head__name" data-enter style="--enter-delay: 1">Zynu</h1>
+            <p class="r-head__role" data-enter style="--enter-delay: 2">
+              Python developer and security researcher. I build open-source tools that keep their
+              evidence attached, and I study management through a BBA in Entrepreneurship.
+            </p>
+          </div>
+
+          <div class="r-head__act no-print" data-enter style="--enter-delay: 3">
+            <button class="btn" type="button" data-print>
+              Download PDF
+              <Icon name="external" size={14} />
+            </button>
+            <a class="btn btn--ghost" href={`mailto:${site.email}`}>
+              Email me
+              <Icon name="mail" size={14} />
+            </a>
+          </div>
+        </div>
+
+        <ul class="r-contact" aria-label="Contact details" data-enter style="--enter-delay: 3">
+          {
+            contact.map((c) => (
+              <li>
+                <a href={c.href} rel="me noopener">
+                  <Icon name={c.icon} size={14} />
+                  <span>{c.value}</span>
+                </a>
+              </li>
+            ))
+          }
+          <li class="r-contact__loc">
+            <Icon name="compass" size={14} />
+            <span>India</span>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container r-grid">
+      <!-- ===== Main column ===== -->
+      <div class="r-main">
+        <section class="r-sec" id="summary">
+          <h2 class="r-sec__title">
+            <span class="r-sec__num mono" aria-hidden="true">01</span>Summary
+          </h2>
+          <p class="r-lede">
+            Ethical hacker and cybersecurity enthusiast who works from the outside in: reading what a
+            system publishes, checking it against public records, and reporting only what was
+            observed. Builds the same way, in Python and TypeScript, shipping 14 open-source projects
+            that are documented, licensed and explicit about their limits.
+          </p>
+        </section>
+
+        <section class="r-sec" id="projects">
+          <h2 class="r-sec__title">
+            <span class="r-sec__num mono" aria-hidden="true">02</span>Selected projects
+          </h2>
+
+          <ol class="r-work">
+            {
+              work.map((w) => (
+                <li class="job">
+                  <div class="job__head">
+                    <h3 class="job__name">
+                      <a href={w.href}>{w.name}</a>
+                    </h3>
+                    <span class="job__kind">{w.kind}</span>
+                    <span class="job__state mono">
+                      {w.version} / {w.license}
+                    </span>
+                  </div>
+                  <p class="job__role mono">{w.role}</p>
+                  <p class="job__body">{w.body}</p>
+                  <p class="job__stack">
+                    <span class="job__stack-label">Stack</span>
+                    {w.stack}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="r-also">
+            <p class="r-also__label mono">Also public</p>
+            <ul class="r-also__list">
+              {
+                also.map((a) => (
+                  <li>
+                    <a href={a.href}>{a.name}</a>
+                    <span>{a.what}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <a class="link" href="/projects/">
+              All projects <Icon name="arrow-right" size={13} />
+            </a>
+          </div>
+        </section>
+
+        <section class="r-sec" id="education">
+          <h2 class="r-sec__title">
+            <span class="r-sec__num mono" aria-hidden="true">03</span>Education
+          </h2>
+          <div class="edu">
+            <div class="edu__head">
+              <h3>{education.programme}</h3>
+              <span class="tag tag--accent">{education.state}</span>
+            </div>
+            <p>{education.body}</p>
+            <p class="edu__note">
+              Institution details are available on request. Course areas are listed in
+              <a href="/entrepreneurship/"> the entrepreneurship section</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="r-sec" id="writing">
+          <h2 class="r-sec__title">
+            <span class="r-sec__num mono" aria-hidden="true">04</span>Writing
+          </h2>
+          <ul class="r-writing">
+            <li>
+              <a href="/writing/evidence-over-claims/">Evidence over claims</a>
+              <span class="mono">Research</span>
+            </li>
+            <li>
+              <a href="/writing/design-as-data/">Design as data</a>
+              <span class="mono">Design</span>
+            </li>
+            <li>
+              <a href="/writing/business-lens-on-open-source/">A business lens on open-source work</a>
+              <span class="mono">Entrepreneurship</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===== Aside ===== -->
+      <aside class="r-aside" aria-label="Skills and focus">
+        <section class="r-card">
+          <h2 class="r-card__head">Focus</h2>
+          <ul class="r-focus">
+            {
+              focus.map((f) => (
+                <li>{f}</li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="r-card r-skills-card">
+          <h2 class="r-card__head">Skills</h2>
+          <dl class="r-skills">
+            {
+              skills.map((s) => (
+                <div class="r-skills__row">
+                  <dt>{s.group}</dt>
+                  <dd>{s.items.join(' / ')}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <p class="r-print-line mono">
+          Focus: {focus.join(' / ')}. Every project links to its public repository, where the code,
+          tests and licence can be checked. Updated {updated}.
+        </p>
+
+        <section class="r-card r-card--quiet no-print">
+          <h2 class="r-card__head">Note</h2>
+          <p class="r-note">
+            Every project above links to its public repository, where the code, tests, licence and
+            changelog can be checked. Nothing on this page is a metric the repository cannot show.
+          </p>
+          <p class="r-note r-note--meta mono">Updated {updated}</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const btn = (event.target as Element | null)?.closest('[data-print]');
+    if (btn) window.print();
+  });
+</script>
+
+<style>
+  .resume {
+    padding-bottom: var(--s-7);
+  }
+
+  /* ---------- Header ---------- */
+  .r-head {
+    padding-block: clamp(2rem, 4vw, 3.25rem) var(--s-5);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .r-head__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-5);
+    align-items: start;
+  }
+
+  .r-head__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+
+  .r-head__kicker span {
+    color: var(--ink-3);
+  }
+
+  .r-head__name {
+    font-size: clamp(2.9rem, 7vw, 5rem);
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    margin-block: var(--s-3) var(--s-2);
+    color: var(--ink);
+  }
+
+  .r-head__role {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .r-head__act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    justify-content: flex-end;
+    padding-top: 0.35rem;
+  }
+
+  .r-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    list-style: none;
+    padding: 0;
+    margin: var(--s-5) 0 0;
+    border-top: 1px solid var(--border);
+    padding-top: var(--s-4);
+  }
+
+  .r-contact a,
+  .r-contact__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .r-contact a:hover {
+    color: var(--accent);
+  }
+
+  .r-contact svg {
+    color: var(--ink-3);
+  }
+
+  /* ---------- Grid ---------- */
+  .r-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    padding-top: var(--s-6);
+    align-items: start;
+  }
+
+  .r-main {
+    min-width: 0;
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .r-sec + .r-sec {
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .r-sec__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: var(--s-4);
+  }
+  .r-sec__num {
+    color: var(--accent);
+    font-size: 0.72rem;
+  }
+
+  .r-lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.62;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  /* ---------- Work ---------- */
+  .r-work {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .job {
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--border);
+  }
+
+  .job:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .job__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .job__name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  .job__name a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .job__name a:hover {
+    color: var(--accent);
+  }
+
+  .job__kind {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+
+  .job__state {
+    margin-left: auto;
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .job__role {
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-top: 0.15rem;
+  }
+
+  .job__body {
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-top: 0.35rem;
+    max-width: 66ch;
+  }
+
+  .job__stack {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+    margin-top: 0.35rem;
+  }
+
+  .job__stack-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    margin-right: 0.45rem;
+    color: var(--ink-3);
+  }
+
+  .r-also {
+    margin-top: var(--s-4);
+    padding: var(--s-4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--glass-bg-soft);
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .r-also__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .r-also__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1.4rem;
+  }
+
+  .r-also__list li {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.45rem;
+    align-items: baseline;
+  }
+
+  .r-also__list a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .r-also__list a:hover {
+    color: var(--accent);
+  }
+
+  /* ---------- Education ---------- */
+  .edu__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: var(--s-2);
+  }
+
+  .edu__head h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+
+  .edu p {
+    font-size: var(--step-0);
+    line-height: 1.62;
+    color: var(--ink-2);
+    max-width: 64ch;
+  }
+
+  .edu__note {
+    margin-top: var(--s-2);
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+
+  .edu__note a {
+    color: var(--accent);
+  }
+
+  /* ---------- Writing ---------- */
+  .r-writing {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .r-writing li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding-block: 0.55rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .r-writing li:first-child {
+    border-top: 0;
+  }
+
+  .r-writing a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: var(--step-0);
+  }
+
+  .r-writing a:hover {
+    color: var(--accent);
+  }
+
+  .r-writing span {
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Aside ---------- */
+  .r-aside {
+    display: grid;
+    gap: var(--s-4);
+    position: sticky;
+    top: 5.4rem;
+  }
+
+  .r-card {
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-lg);
+    background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 22px 50px -40px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  .r-card--quiet {
+    background: transparent;
+    box-shadow: none;
+    border-style: dashed;
+  }
+
+  .r-card__head {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: var(--s-3);
+  }
+
+  .r-focus {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .r-focus li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .r-focus li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.42rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .r-skills {
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .r-skills__row {
+    display: grid;
+    gap: 0.1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .r-skills__row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .r-skills dt {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .r-skills dd {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .r-note {
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  .r-note--meta {
+    margin-top: var(--s-2);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .r-print-line {
+    display: none;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .r-grid {
+      grid-template-columns: 1fr;
+    }
+    .r-aside {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+    }
+    .r-card--quiet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .r-head__top {
+      grid-template-columns: 1fr;
+    }
+    .r-head__act {
+      justify-content: flex-start;
+      padding-top: 0;
+    }
+    .job__state {
+      margin-left: 0;
+    }
+    .r-also__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .r-aside {
+      grid-template-columns: 1fr;
+    }
+    .r-card--quiet {
+      grid-column: auto;
+    }
+    .r-contact {
+      gap: 0.3rem 1rem;
+    }
+  }
+
+  /* ---------- Print ----------
+   * Two pages of plain black on white: contact and summary, then work,
+   * education and skills. The screen layout and the aside grid are dropped
+   * so the print column runs as one flow.
+   */
+  @media print {
+    .resume {
+      padding-bottom: 0;
+      font-size: 10.5pt;
+    }
+
+    .r-head {
+      padding-top: 0;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5pt solid #000;
+    }
+
+    .r-head__name {
+      font-size: 26pt;
+      margin-block: 0.05rem 0.1rem;
+    }
+
+    .r-head__role {
+      font-size: 10.5pt;
+      max-width: none;
+    }
+
+    .r-head__kicker {
+      font-size: 8pt;
+      color: #333;
+    }
+
+    .r-contact {
+      margin-top: 0.5rem;
+      padding-top: 0.4rem;
+      gap: 0.15rem 1rem;
+      border-top: 1px solid #bbb;
+    }
+
+    .r-contact a,
+    .r-contact__loc {
+      font-size: 9pt;
+      color: #111;
+    }
+
+    .r-grid {
+      display: block;
+      padding-top: 0.6rem;
+    }
+
+    .r-main {
+      display: block;
+    }
+
+    .r-sec {
+      padding-top: 0.45rem !important;
+      margin-top: 0.45rem !important;
+    }
+
+    /* Writing is on the site; the printed resume stays to work, study and skills */
+    .r-sec#writing {
+      display: none;
+    }
+
+    /* On paper the focus and note cards are replaced by one short line each */
+    .r-card:not(.r-skills-card) {
+      display: none;
+    }
+
+    .r-print-line {
+      display: block;
+    }
+
+    .r-skills-card {
+      grid-column: 1 / -1;
+      display: block;
+      border: 0;
+      padding: 0;
+    }
+
+    .r-sec + .r-sec {
+      border-top: 1px solid #bbb;
+    }
+
+    .r-sec:first-child {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+
+    .r-sec__title {
+      font-size: 8.5pt;
+      margin-bottom: 0.35rem;
+      color: #000;
+    }
+
+    .r-sec__num {
+      color: #555;
+    }
+
+    .r-lede {
+      font-size: 10pt;
+      line-height: 1.42;
+    }
+
+    .job {
+      padding-block: 0.32rem;
+    }
+
+    .job__name {
+      font-size: 12pt;
+    }
+
+    .job__kind,
+    .job__state,
+    .job__stack {
+      font-size: 8.5pt;
+      color: #444;
+    }
+
+    .job__role {
+      font-size: 8pt;
+      color: #333;
+    }
+
+    .job__body {
+      font-size: 9.5pt;
+      line-height: 1.38;
+      margin-top: 0.15rem;
+    }
+
+    .r-also {
+      margin-top: 0.4rem;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #bbb;
+      gap: 0.3rem;
+    }
+
+    .r-also__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.12rem 1rem;
+    }
+
+    .r-also__list li,
+    .r-also__list a {
+      font-size: 8.5pt;
+      color: #111;
+    }
+
+    .edu__head h3 {
+      font-size: 11.5pt;
+    }
+
+    .edu p {
+      font-size: 9.5pt;
+      line-height: 1.38;
+    }
+
+    .r-writing li {
+      padding-block: 0.22rem;
+    }
+
+    .r-aside {
+      position: static;
+      display: grid;
+      grid-template-columns: 0.9fr 2fr;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid #bbb;
+    }
+
+    .r-skills {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 0.9rem;
+    }
+
+    .r-card,
+    .r-card--quiet {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #bbb;
+      background: none;
+      box-shadow: none;
+    }
+
+    .r-card--quiet {
+      border-style: solid;
+    }
+
+    .r-card__head {
+      font-size: 8pt;
+      margin-bottom: 0.3rem;
+      color: #000;
+    }
+
+    .r-focus li,
+    .r-skills dd,
+    .r-skills dt,
+    .r-note {
+      font-size: 8.5pt;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .r-skills__row {
+      padding-bottom: 0.35rem;
+      gap: 0.05rem;
+    }
+
+    .r-note--meta {
+      margin-top: 0.3rem;
+    }
+
+    /* Never split a job or a card across a page boundary */
+    .job,
+    .r-card,
+    .edu,
+    .r-also {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .r-sec__title {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+</style>

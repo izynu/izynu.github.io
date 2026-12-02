@@ -7,46 +7,55 @@ import { socials } from '@/data/site';
 
 const domains = [
   {
+    title: 'Security tools',
+    body: 'Reconnaissance and audit tooling that reads what a target actually publishes and refuses to report a value it did not receive.',
+    icon: 'shield' as const,
+    projects: ['ocellus'],
+  },
+  {
     title: 'Tools for agents',
     body: 'Skills and frameworks that give a coding agent a method: how to research, how to design, how to build an interface, how to decide on type.',
     icon: 'layers' as const,
     projects: ['arguo', 'ochrelle', 'zyrompts', 'weftline'],
   },
   {
-    title: 'Tools for the web',
-    body: 'Colour, type and accessibility as data a person or a program can check, rather than a matter of taste.',
-    icon: 'compass' as const,
-    projects: ['chromary', 'fontlore', 'ocellus'],
-  },
-  {
-    title: 'Tools for the desktop',
-    body: 'Small Windows programs that do one thing, ship as a single file, and say plainly what they do not do.',
-    icon: 'shield' as const,
-    projects: ['zycord', 'zycord-client', 'lanthorn'],
+    title: 'Data and desktop',
+    body: 'Local-first programs that keep the original file, store records on your own machine, and trace every number back to the rows that produced it.',
+    icon: 'chart' as const,
+    projects: ['zyvault', 'lanthorn', 'zycord'],
   },
 ];
 
 const projectCount = projects.length;
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 ---
 
-<Layout title="Zynu" description="Zynu builds open-source tools for research, design and the web. Developer and BBA Entrepreneurship student.">
+<Layout
+  title="Zynu"
+  description="Zynu is an ethical hacker and cybersecurity enthusiast in India. He builds open-source security, research and design tools, and studies management through a BBA in Entrepreneurship."
+>
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="container hero__inner">
       <p class="hero__kicker" data-enter style="--enter-delay: 0">
         <span class="status-dot"></span>
-        Open to work and collaboration
+        Ethical Hacker
+        <span class="hero__kicker-sep" aria-hidden="true"></span>
+        Cybersecurity
+        <span class="hero__kicker-sep" aria-hidden="true"></span>
+        Management
       </p>
 
       <h1 class="hero__title" data-enter style="--enter-delay: 1">
-        Software with its <span class="hero__em">evidence</span> attached.
+        Software that shows its <span class="hero__em">evidence</span>.
       </h1>
 
       <div class="hero__grid">
         <p class="hero__lede" data-enter style="--enter-delay: 2">
-          I am Zynu, a developer in India. I build open-source tools for research, design and the
-          web, and I am studying business through a BBA in Entrepreneurship. Both halves come down
-          to the same question: what does this claim actually rest on?
+          I am Zynu, an ethical hacker and cybersecurity enthusiast in India. I look at how systems
+          fail, build open-source tools that keep their proof attached, and study management through
+          a BBA in Entrepreneurship. All three ask the same question: what does this claim actually
+          rest on?
         </p>
 
         <div class="hero__aside glass" data-enter style="--enter-delay: 3">
@@ -72,7 +81,7 @@ const projectCount = projects.length;
           See the projects
           <Icon name="arrow-right" size={15} data-arrow />
         </a>
-        <a class="btn btn--ghost" href="/about/">About me</a>
+        <a class="btn btn--ghost" href="/resume/">Resume</a>
         <div class="hero__socials">
           {
             socials.slice(0, 4).map((s) => (
@@ -88,38 +97,64 @@ const projectCount = projects.length;
     <div class="hero__rule" aria-hidden="true"></div>
   </section>
 
-  <!-- ============ TWO IDENTITIES ============ -->
+  <!-- ============ THREE IDENTITIES ============ -->
   <section class="section identity">
     <div class="container">
       <div class="identity__grid">
         <article class="identity__col" data-reveal>
-          <span class="eyebrow">01 / The builder</span>
+          <span class="eyebrow">01 / Security</span>
+          <h2>Ethical hacking</h2>
+          <p>
+            I work from the outside in, which is how an attacker meets a system. Ocellus reads a
+            hostname the way a careful visitor would: it asks the domain what it publishes, the
+            certificate logs what was issued, the server what it admits in its headers, and the mail
+            policy records how mail is meant to travel. A check that cannot run is removed from the
+            score, not counted as a pass.
+          </p>
+          <ul class="identity__list">
+            <li>Reconnaissance and attack-surface review</li>
+            <li>Headers, certificates and mail policy</li>
+            <li>Findings that quote their source</li>
+            <li>Evidence over a verdict</li>
+          </ul>
+          <a class="link" href="/projects/ocellus/">
+            Open the security work <Icon name="arrow-right" size={13} />
+          </a>
+        </article>
+
+        <article class="identity__col" data-reveal style="--reveal-delay: 100ms">
+          <span class="eyebrow">02 / The builder</span>
           <h2>Developer and builder</h2>
           <p>
             Most of my work is open source and built around one constraint: a claim should be
-            checkable. Arguo traces every sentence in a research report to a source. Ocellus refuses
-            to invent a value a public record did not return. Chromary and Fontlore turn colour and
-            type into data with URLs, so a decision can be audited instead of argued.
+            checkable. Arguo traces every sentence in a research report to a source. ZyVault keeps
+            each imported file byte for byte and computes its figures with exact decimals. Chromary
+            and Fontlore turn colour and type into data with URLs, so a decision can be audited
+            instead of argued.
           </p>
           <ul class="identity__list">
             <li>Agent skills and research tooling</li>
+            <li>Local-first desktop software</li>
             <li>Design systems, colour and typography</li>
-            <li>Accessibility as a requirement, not a pass</li>
             <li>Python, TypeScript, shell and the browser</li>
           </ul>
-          <a class="link" href="/projects/">Browse all {projectCount} projects <Icon name="arrow-right" size={13} /></a>
+          <a class="link" href="/projects/">
+            Browse all {projectCount} projects <Icon name="arrow-right" size={13} />
+          </a>
         </article>
 
-        <article class="identity__col identity__col--alt" data-reveal style="--reveal-delay: 120ms">
-          <span class="eyebrow">02 / The student</span>
+        <article class="identity__col" data-reveal style="--reveal-delay: 200ms">
+          <span class="eyebrow">03 / The student</span>
           <h2>BBA, Entrepreneurship</h2>
           <p>
-            I study business through a BBA in Entrepreneurship. The course work is about how
+            I study management through a BBA in Entrepreneurship. The course work is about how
             ventures are found, funded and run: opportunity, strategy, operations, and the discipline
-            of asking whether a product is worth building before building it. I bring that lens to my
-            own projects, and the projects bring evidence back to the course.
+            of asking whether a product is worth building before building it. I bring that lens to
+            my own projects, and the projects bring evidence back to the course.
           </p>
-          <a class="link" href="/entrepreneurship/">The business side <Icon name="arrow-right" size={13} /></a>
+          <a class="link" href="/entrepreneurship/">
+            The business side <Icon name="arrow-right" size={13} />
+          </a>
         </article>
       </div>
     </div>
@@ -149,7 +184,7 @@ const projectCount = projects.length;
               <ul class="domain__list">
                 {d.projects.map((slug) => (
                   <li>
-                    <a href={`/projects/${slug}/`}>{projects.find((p) => p.slug === slug)?.name}</a>
+                    <a href={`/projects/${slug}/`}>{bySlug(slug)?.name}</a>
                   </li>
                 ))}
               </ul>
@@ -203,8 +238,11 @@ const projectCount = projects.length;
         <span class="eyebrow">Say hello</span>
         <h2 class="contact__title">The best place to reach me is GitHub.</h2>
         <p class="contact__body">
-          Open an issue on a project, or find me on any of the networks below. I read everything and
-          answer with evidence where I can.
+          Open an issue on a project, or write to me directly for work and collaboration. I read
+          everything and answer with evidence where I can.
+        </p>
+        <p class="contact__mail">
+          <a class="link" href="mailto:zynuhere@gmail.com">zynuhere@gmail.com</a>
         </p>
       </div>
       <ul class="contact__socials">
@@ -229,8 +267,8 @@ const projectCount = projects.length;
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    padding-top: clamp(3.5rem, 8vw, 6.5rem);
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(2.75rem, 5.5vw, 4.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
     overflow: hidden;
   }
 
@@ -250,23 +288,35 @@ const projectCount = projects.length;
 
   .hero__inner {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-5);
   }
 
   .hero__kicker {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 0.3rem 0.7rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    font-size: 0.73rem;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: var(--ink-3);
   }
 
+  .hero__kicker .status-dot {
+    margin-right: 0.1rem;
+  }
+
+  .hero__kicker-sep {
+    width: 0.9rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
   .hero__title {
-    font-size: clamp(2.7rem, 5.6vw, 5.35rem);
+    font-size: clamp(2.35rem, 5vw, 4.1rem);
     font-weight: 400;
-    line-height: 1.0;
+    line-height: 1.02;
     letter-spacing: -0.03em;
     max-width: 15ch;
   }
@@ -284,20 +334,20 @@ const projectCount = projects.length;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--s-6);
     align-items: end;
-    padding-top: var(--s-4);
+    padding-top: var(--s-2);
   }
 
   .hero__lede {
     font-family: var(--font-serif);
-    font-size: var(--step-2);
-    line-height: 1.48;
+    font-size: var(--step-1);
+    line-height: 1.55;
     color: var(--ink-2);
-    max-width: 34ch;
+    max-width: 36ch;
     letter-spacing: -0.006em;
   }
 
   .hero__aside {
-    padding: var(--s-4) var(--s-5);
+    padding: var(--s-3) var(--s-5);
   }
 
   .hero__facts {
@@ -308,8 +358,8 @@ const projectCount = projects.length;
 
   .hero__facts > div {
     display: grid;
-    gap: 0.12rem;
-    padding-block: 0.7rem;
+    gap: 0.1rem;
+    padding-block: 0.55rem;
   }
 
   .hero__facts > div + div {
@@ -335,8 +385,8 @@ const projectCount = projects.length;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-4);
-    padding-top: var(--s-4);
+    gap: var(--s-3);
+    padding-top: var(--s-2);
   }
 
   .hero__socials {
@@ -363,44 +413,47 @@ const projectCount = projects.length;
 
   .hero__rule {
     height: 1px;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
     background: linear-gradient(90deg, var(--ochre-500), transparent 70%);
     opacity: 0.5;
   }
 
   /* ---------- Identity ---------- */
   .identity {
-    padding-top: var(--s-7);
+    padding-top: var(--s-6);
   }
 
   .identity__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 6vw, 5rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
   }
 
   .identity__col {
     display: grid;
     align-content: start;
-    gap: var(--s-4);
-    padding-top: var(--s-5);
+    gap: var(--s-3);
+    padding-top: var(--s-4);
     border-top: 2px solid var(--ink);
   }
 
-  .identity__col--alt {
+  .identity__col:nth-child(2) {
     border-top-color: var(--ochre-600);
   }
 
+  .identity__col:nth-child(3) {
+    border-top-color: var(--teal-700);
+  }
+
   .identity__col h2 {
-    font-size: var(--step-3);
+    font-size: var(--step-2);
     font-weight: 400;
   }
 
   .identity__col p {
-    font-size: var(--step-0);
-    line-height: 1.68;
+    font-size: var(--step--1);
+    line-height: 1.62;
     color: var(--ink-2);
-    max-width: 46ch;
   }
 
   .identity__list {
@@ -408,7 +461,7 @@ const projectCount = projects.length;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .identity__list li {
@@ -439,7 +492,7 @@ const projectCount = projects.length;
   .domains__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--s-6);
+    gap: var(--s-5);
   }
 
   .domain {
@@ -451,7 +504,6 @@ const projectCount = projects.length;
     background: linear-gradient(170deg, var(--glass-bg-soft), var(--glass-bg));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 20px 50px -34px rgba(0, 0, 0, 0.9);
-    -webkit-backdrop-filter: blur(14px) saturate(1.3);
     backdrop-filter: blur(14px) saturate(1.3);
   }
 
@@ -510,13 +562,13 @@ const projectCount = projects.length;
     background: linear-gradient(176deg, var(--glass-bg), var(--glass-bg-soft) 52%, transparent 92%);
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 44px 96px -66px rgba(0, 0, 0, 0.95);
-    padding-block: var(--s-7);
+    padding-block: var(--s-6);
     padding-inline: var(--s-6);
   }
 
   .featured__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: var(--s-4);
   }
 
@@ -524,17 +576,16 @@ const projectCount = projects.length;
   .principle__inner {
     position: relative;
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-3);
     max-width: 52rem;
     margin-inline: auto;
     text-align: center;
     justify-items: center;
-    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.4rem, 5vw, 3.5rem);
     border-radius: var(--r-xl);
     background: linear-gradient(168deg, var(--glass-bg), var(--glass-bg-soft));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 44px 100px -56px rgba(0, 0, 0, 0.95);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     overflow: hidden;
   }
@@ -549,10 +600,10 @@ const projectCount = projects.length;
 
   .principle__quote {
     font-family: var(--font-display);
-    font-size: var(--step-4);
+    font-size: var(--step-3);
     font-weight: 400;
     font-style: italic;
-    line-height: 1.22;
+    line-height: 1.28;
     letter-spacing: -0.02em;
     color: var(--ink);
     text-wrap: balance;
@@ -561,7 +612,7 @@ const projectCount = projects.length;
 
   .principle__body {
     font-family: var(--font-serif);
-    font-size: var(--step-1);
+    font-size: var(--step-0);
     line-height: 1.65;
     color: var(--ink-2);
     max-width: 52ch;
@@ -570,20 +621,20 @@ const projectCount = projects.length;
   /* ---------- Contact ---------- */
   .contact {
     border-top: 1px solid var(--border);
-    padding-bottom: var(--s-8);
+    padding-bottom: var(--s-7);
   }
 
   .contact__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 5rem);
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
   }
 
   .contact__title {
-    font-size: var(--step-3);
+    font-size: var(--step-2);
     font-weight: 400;
-    margin-block: var(--s-3);
+    margin-block: var(--s-3) var(--s-2);
     max-width: 20ch;
   }
 
@@ -592,6 +643,11 @@ const projectCount = projects.length;
     color: var(--ink-2);
     line-height: 1.65;
     max-width: 40ch;
+  }
+
+  .contact__mail {
+    margin-top: var(--s-3);
+    font-size: var(--step-0);
   }
 
   .contact__socials {
@@ -611,7 +667,7 @@ const projectCount = projects.length;
     align-items: center;
     gap: 0.8rem;
     margin-inline: -0.6rem;
-    padding: 0.95rem 0.85rem;
+    padding: 0.8rem 0.85rem;
     border-radius: var(--r-sm);
     text-decoration: none;
     color: var(--ink-2);
@@ -646,10 +702,19 @@ const projectCount = projects.length;
   }
 
   /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .identity__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .identity__grid > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 900px) {
     .hero__grid {
       grid-template-columns: 1fr;
-      gap: var(--s-5);
+      gap: var(--s-4);
     }
     .hero__facts {
       grid-template-columns: repeat(3, 1fr);
@@ -659,17 +724,21 @@ const projectCount = projects.length;
       border-left: 1px solid var(--line);
       padding-left: var(--s-4);
     }
-    .identity__grid,
     .contact__inner {
       grid-template-columns: 1fr;
     }
     .domains__grid {
       grid-template-columns: 1fr;
-      gap: var(--s-5);
-      max-width: 34rem;
+      gap: var(--s-4);
     }
     .domains__note {
       text-align: left;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .identity__grid {
+      grid-template-columns: 1fr;
     }
   }
 

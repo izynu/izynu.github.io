@@ -59,15 +59,15 @@
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --step--2: clamp(0.76rem, 0.73rem + 0.14vw, 0.82rem);
-  --step--1: clamp(0.83rem, 0.79rem + 0.18vw, 0.92rem);
-  --step-0: clamp(0.95rem, 0.91rem + 0.2vw, 1.04rem);
-  --step-1: clamp(1.12rem, 1.05rem + 0.32vw, 1.28rem);
-  --step-2: clamp(1.3rem, 1.19rem + 0.52vw, 1.6rem);
-  --step-3: clamp(1.58rem, 1.38rem + 0.9vw, 2.1rem);
-  --step-4: clamp(1.95rem, 1.6rem + 1.5vw, 2.85rem);
-  --step-5: clamp(2.45rem, 1.85rem + 2.6vw, 4rem);
-  --step-6: clamp(3rem, 2rem + 4.4vw, 5.6rem);
+  --step--2: clamp(0.74rem, 0.72rem + 0.1vw, 0.79rem);
+  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.89rem);
+  --step-0: clamp(0.94rem, 0.92rem + 0.1vw, 1rem);
+  --step-1: clamp(1.06rem, 1.01rem + 0.24vw, 1.18rem);
+  --step-2: clamp(1.22rem, 1.13rem + 0.42vw, 1.42rem);
+  --step-3: clamp(1.46rem, 1.3rem + 0.72vw, 1.78rem);
+  --step-4: clamp(1.78rem, 1.52rem + 1.1vw, 2.25rem);
+  --step-5: clamp(2.1rem, 1.72rem + 1.6vw, 2.9rem);
+  --step-6: clamp(2.5rem, 1.95rem + 2.4vw, 3.6rem);
 
   --leading-tight: 1.08;
   --leading-snug: 1.24;
@@ -91,11 +91,11 @@
   --s-10: 8rem;
 
   /* Layout */
-  --measure: 34rem;
-  --measure-wide: 42rem;
-  --container: 78rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-y: clamp(4rem, 9vw, 7.5rem);
+  --measure: 33rem;
+  --measure-wide: 40rem;
+  --container: 76rem;
+  --gutter: clamp(1.1rem, 3.2vw, 2.5rem);
+  --section-y: clamp(2.75rem, 5.2vw, 4.5rem);
 
   /* Structure: small, controlled corner radii. Never pill. */
   --r-xs: 3px;

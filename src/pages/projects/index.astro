@@ -3,23 +3,71 @@ import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import { projects, disciplineColors, type Discipline } from '@/data/projects';
 
-const byDiscipline = new Map<Discipline, typeof projects>();
-for (const p of projects) {
-  const list = byDiscipline.get(p.discipline) ?? [];
-  (list as any[]).push(p);
-  byDiscipline.set(p.discipline, list as any);
-}
-
-const sections = [
-  { key: 'Research' as Discipline, title: 'Research', body: 'Tools that treat a claim as something to check, with the source kept beside it.' },
-  { key: 'Design' as Discipline, title: 'Design and colour', body: 'Art direction, colour and type as data a person or a program can inspect.', also: ['Colour', 'Type'] as Discipline[] },
-  { key: 'Frontend' as Discipline, title: 'Frontend', body: 'A method for interface work, packaged so a coding agent can follow it.' },
-  { key: 'Security' as Discipline, title: 'Security', body: 'Reconnaissance that runs in the browser and refuses to invent a result.' },
-  { key: 'Directory' as Discipline, title: 'Directory', body: 'A curated index where every entry was opened and dated by a person.' },
-  { key: 'Agents' as Discipline, title: 'Agent tooling', body: 'Frameworks that give a terminal agent structure, or point it at another provider.' },
-  { key: 'Desktop' as Discipline, title: 'Desktop', body: 'Small Windows programs that do one narrow thing and say what they do not do.' },
-  { key: 'Music' as Discipline, title: 'Music', body: 'A personal listening application.' },
+const groups = [
+  {
+    key: 'all',
+    title: 'All',
+    body: 'Every public repository, newest work first.',
+    disciplines: null as Discipline[] | null,
+  },
+  {
+    key: 'security',
+    title: 'Security',
+    body: 'Reconnaissance that runs in the browser and refuses to invent a result.',
+    disciplines: ['Security'] as Discipline[] | null,
+  },
+  {
+    key: 'research',
+    title: 'Research',
+    body: 'Tools that treat a claim as something to check, with the source kept beside it.',
+    disciplines: ['Research'] as Discipline[] | null,
+  },
+  {
+    key: 'agents',
+    title: 'Agents',
+    body: 'Frameworks that give a terminal agent structure, or point it at another provider.',
+    disciplines: ['Agents'] as Discipline[] | null,
+  },
+  {
+    key: 'design',
+    title: 'Design and colour',
+    body: 'Art direction, colour and contrast as data a person or a program can inspect.',
+    disciplines: ['Design', 'Colour'] as Discipline[] | null,
+  },
+  {
+    key: 'type',
+    title: 'Type',
+    body: 'Typography decisions backed by records that carry a source or say null.',
+    disciplines: ['Type'] as Discipline[] | null,
+  },
+  {
+    key: 'frontend',
+    title: 'Frontend',
+    body: 'A method for interface work, packaged so a coding agent can follow it.',
+    disciplines: ['Frontend'] as Discipline[] | null,
+  },
+  {
+    key: 'data',
+    title: 'Data and desktop',
+    body: 'Local-first programs and small Windows tools that say what they do not do.',
+    disciplines: ['Data', 'Desktop'] as Discipline[] | null,
+  },
+  {
+    key: 'directory',
+    title: 'Directory',
+    body: 'A curated index where every entry was opened and dated by a person.',
+    disciplines: ['Directory'] as Discipline[] | null,
+  },
+  {
+    key: 'music',
+    title: 'Music',
+    body: 'A personal listening application with playlists and a visualiser.',
+    disciplines: ['Music'] as Discipline[] | null,
+  },
 ];
+
+const itemsFor = (g: (typeof groups)[number]) =>
+  g.disciplines ? projects.filter((p) => g.disciplines!.includes(p.discipline)) : projects;
 
 const count = projects.length;
 const licences = [...new Set(projects.map((p) => p.license))].filter((l) => l !== 'Not declared');
@@ -32,19 +80,21 @@ const jsonLd = {
   url: 'https://izynu.github.io/projects/',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: projects.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: p.name,
-      url: `https://izynu.github.io/projects/${p.slug}/`,
-    })),
+    itemListElement: [...projects]
+      .sort((a, b) => a.order - b.order)
+      .map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.name,
+        url: `https://izynu.github.io/projects/${p.slug}/`,
+      })),
   },
 };
 ---
 
 <Layout
   title="Projects"
-  description={`${count} open-source projects by Zynu: research, design, colour, type, frontend, security, agent tooling and desktop software. Every one is public on GitHub.`}
+  description={`${count} open-source projects by Zynu: security, research, agent tooling, data, design, colour, type, frontend and desktop software. Every one is public on GitHub.`}
   image="/og/projects.png"
   jsonLd={jsonLd}
 >
@@ -54,8 +104,9 @@ const jsonLd = {
       <h1 data-enter style="--enter-delay: 1">Everything I have built in public.</h1>
       <div class="page-head__meta" data-enter style="--enter-delay: 2">
         <p class="page-head__lede">
-          {count} repositories, each with documentation, a licence and a stated set of limits. Every
-          project below is on GitHub, and every claim on its page can be checked against the source.
+          {count} repositories, each with documentation, a licence and a stated set of limits. Choose
+          a group below to see only that work. Every claim on a project page can be checked against
+          its repository.
         </p>
         <dl class="counts">
           <div>
@@ -63,57 +114,75 @@ const jsonLd = {
             <dd class="num">{count}</dd>
           </div>
           <div>
-            <dt>Licences</dt>
-            <dd class="num">{licences.length}</dd>
+            <dt>Groups</dt>
+            <dd class="num">{groups.length - 1}</dd>
           </div>
           <div>
-            <dt>Tracked</dt>
-            <dd class="num">0</dd>
+            <dt>Licences</dt>
+            <dd class="num">{licences.length}</dd>
           </div>
         </dl>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <nav class="jump" aria-label="Jump to a category">
-      {
-        sections.map((s) => (
-          <a href={`#${s.key.toLowerCase()}`}>
-            {s.title}
-            <span class="num">{byDiscipline.get(s.key)?.length ?? 0}</span>
-          </a>
-        ))
-      }
-    </nav>
+  <div class="container picker">
+    <fieldset class="ctl" data-project-picker>
+      <legend class="ctl__legend">In this page</legend>
+      <div class="ctl__opts">
+        {
+          groups.map((g, i) => (
+            <label class="opt">
+              <input
+                type="radio"
+                name="project-group"
+                value={g.key}
+                checked={i === 0}
+                data-group-radio
+              />
+              <span class="opt__face">
+                <span class="opt__label">{g.title}</span>
+                <span class="opt__count num">{itemsFor(g).length}</span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <noscript>
+      <p class="ctl__noscript">
+        Selection needs JavaScript. Every project is listed below in one view.
+      </p>
+    </noscript>
   </div>
 
-  <div class="container ledger">
+  <div class="container panels">
     {
-      sections.map((section) => {
-        const keys = [section.key, ...(section.also ?? [])];
-        const items = keys.flatMap((k) => byDiscipline.get(k) ?? []);
+      groups.map((g, i) => {
+        const items = itemsFor(g);
         return (
-          <section class="cat" id={section.key.toLowerCase()} data-reveal>
-            <div class="cat__head">
-              <span
-                class="cat__dot"
-                style={`--dot: ${disciplineColors[section.key].light}`}
-                data-dot-light={disciplineColors[section.key].light}
-                data-dot-dark={disciplineColors[section.key].dark}
-                aria-hidden="true"
-              />
-              <h2>{section.title}</h2>
-              <p>{section.body}</p>
-            </div>
+          <section class="panel" data-panel={g.key} hidden={i !== 0}>
+            <header class="panel__head">
+              <h2>{g.title === 'All' ? `All ${count} projects` : g.title}</h2>
+              <p>{g.body}</p>
+              <span class="panel__count mono">
+                {items.length} {items.length === 1 ? 'project' : 'projects'}
+              </span>
+            </header>
+
             <ul class="rows">
               {items.map((p) => (
                 <li>
                   <a class="row" href={`/projects/${p.slug}/`}>
+                    <span
+                      class="row__dot"
+                      style={`--dot: ${disciplineColors[p.discipline].light}`}
+                      aria-hidden="true"
+                    />
                     <span class="row__name">{p.name}</span>
                     <span class="row__tag">{p.tagline}</span>
                     <span class="row__tech mono">{p.tech.slice(0, 2).join(' / ')}</span>
-                    <span class="row__lic">{p.license}</span>
                     <Icon name="arrow-up-right" size={15} class="row__arrow" />
                   </a>
                 </li>
@@ -141,35 +210,72 @@ const jsonLd = {
   </section>
 </Layout>
 
+<script>
+  /* Document-level delegation survives the client router's body swaps. */
+  const apply = (key: string, write = true) => {
+    const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+    if (!panels.length) return;
+    let known = false;
+    panels.forEach((p) => {
+      const on = p.dataset.panel === key;
+      p.hidden = !on;
+      if (on) known = true;
+    });
+    if (!known) return false;
+    document.querySelectorAll<HTMLInputElement>('[data-group-radio]').forEach((r) => {
+      r.checked = r.value === key;
+    });
+    if (write && history.replaceState) {
+      history.replaceState(null, '', key === 'all' ? location.pathname : `#${key}`);
+    }
+    return true;
+  };
+
+  document.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement | null;
+    if (input?.matches('[data-group-radio]')) apply(input.value);
+  });
+
+  const fromHash = () => {
+    const key = location.hash.replace('#', '');
+    if (key) apply(key, false);
+    else apply('all', false);
+  };
+
+  fromHash();
+  document.addEventListener('astro:page-load', fromHash);
+  window.addEventListener('hashchange', fromHash);
+</script>
+
 <style>
   .page-head {
-    padding-block: clamp(3rem, 7vw, 5.5rem) var(--s-7);
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--s-6);
     border-bottom: 1px solid var(--border);
   }
 
   .page-head h1 {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     max-width: 16ch;
-    margin-top: var(--s-4);
+    margin-top: var(--s-3);
   }
 
   .page-head__meta {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) auto;
-    gap: var(--s-6);
+    gap: var(--s-5);
     align-items: end;
-    margin-top: var(--s-5);
+    margin-top: var(--s-4);
   }
 
   .page-head__lede {
     font-family: var(--font-serif);
-    font-size: var(--step-1);
+    font-size: var(--step-0);
     line-height: 1.6;
     color: var(--ink-2);
-    max-width: 56ch;
+    max-width: 58ch;
   }
 
   .counts {
@@ -180,12 +286,12 @@ const jsonLd = {
 
   .counts > div {
     display: grid;
-    gap: 0.15rem;
+    gap: 0.1rem;
   }
 
   .counts dt {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-3);
@@ -194,112 +300,175 @@ const jsonLd = {
   .counts dd {
     margin: 0;
     font-family: var(--font-display);
-    font-size: var(--step-3);
+    font-size: var(--step-2);
     line-height: 1;
     color: var(--ink);
   }
 
-  .jump {
-    position: sticky;
-    top: 4.6rem;
-    z-index: calc(var(--z-nav) - 2);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.2rem;
-    margin-top: var(--s-4);
-    padding: 0.65rem 0.9rem;
+  /* ---------- The selector ---------- */
+  .picker {
+    padding-top: var(--s-5);
+  }
+
+  .ctl {
+    margin: 0;
+    padding: var(--s-3) var(--s-3) var(--s-4);
     border-radius: var(--r-lg);
-    background: var(--glass-bg-strong);
+    background: linear-gradient(180deg, var(--glass-bg-soft), var(--glass-bg));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-sheen), 0 18px 44px -34px rgba(0, 0, 0, 0.95);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(14px) saturate(1.3);
   }
 
-  .jump a {
+  .ctl__legend {
+    padding-inline: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .ctl__opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+  }
+
+  .opt {
+    position: relative;
+    display: block;
+  }
+
+  /* The input stays in the tab order and keeps its focus ring; the face is drawn */
+  .opt input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .opt__face {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: var(--step--1);
+    gap: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--r-sm);
+    border: 1px solid transparent;
     color: var(--ink-2);
-    text-decoration: none;
-    white-space: nowrap;
+    font-size: var(--step--1);
+    cursor: pointer;
+    transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
   }
 
-  .jump a span {
-    font-size: 0.72rem;
+  .opt__face:hover {
+    color: var(--ink);
+    background: var(--glass-bg-soft);
+  }
+
+  .opt__count {
+    font-size: 0.68rem;
     color: var(--ink-3);
-    font-family: var(--font-mono);
+    padding: 0.05rem 0.3rem;
+    border-radius: var(--r-xs);
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
   }
 
-  .jump a:hover {
-    color: var(--accent);
+  .opt input:checked + .opt__face {
+    color: var(--ink);
+    background: var(--glass-bg-strong);
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
   }
 
-  .ledger {
-    padding-top: var(--s-7);
+  .opt input:checked + .opt__face .opt__count {
+    color: var(--ochre-700);
+    background: color-mix(in oklab, var(--ochre-500) 16%, transparent);
   }
 
-  .cat {
+  .opt input:focus-visible + .opt__face {
+    outline: var(--focus);
+    outline-offset: 2px;
+  }
+
+  .ctl__noscript {
+    margin-top: var(--s-3);
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+
+  /* ---------- Panels ---------- */
+  .panels {
+    padding-top: var(--s-5);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel__head {
     display: grid;
-    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-    gap: var(--s-6);
-    padding-block: var(--s-6);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title count'
+      'body count';
+    align-items: end;
+    gap: 0.3rem var(--s-4);
+    padding-bottom: var(--s-3);
     border-bottom: 1px solid var(--border);
   }
 
-  .cat:first-child {
-    padding-top: 0;
-  }
-
-  .cat__head {
-    display: grid;
-    align-content: start;
-    gap: var(--s-2);
-  }
-
-  .cat__dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--dot);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot) 22%, transparent);
-    margin-bottom: var(--s-2);
-  }
-
-  :global(:root[data-theme='dark']) .cat__dot {
-    background: var(--dot-dark);
-  }
-
-  .cat__head h2 {
+  .panel__head h2 {
+    grid-area: title;
     font-size: var(--step-2);
     font-weight: 500;
   }
 
-  .cat__head p {
+  .panel__head p {
+    grid-area: body;
     font-size: var(--step--1);
     color: var(--ink-3);
-    line-height: 1.55;
-    max-width: 26ch;
+    max-width: 62ch;
+  }
+
+  .panel__count {
+    grid-area: count;
+    align-self: end;
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    white-space: nowrap;
   }
 
   .rows {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-5);
   }
 
-  .rows li + li {
-    border-top: 1px solid var(--border);
+  .rows li {
+    border-bottom: 1px solid var(--border);
   }
 
   .row {
     display: grid;
-    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'dot name arrow'
+      'dot tag tag'
+      'dot meta meta';
     align-items: baseline;
-    gap: var(--s-4);
-    margin-inline: -0.8rem;
-    padding: var(--s-4) 0.8rem;
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    margin-inline: -0.5rem;
+    padding: 0.7rem 0.5rem;
     border-radius: var(--r-sm);
     text-decoration: none;
     color: var(--ink);
@@ -311,29 +480,28 @@ const jsonLd = {
     box-shadow: inset 0 1px 0 var(--glass-sheen);
   }
 
+  .row__dot {
+    grid-area: dot;
+    align-self: start;
+    margin-top: 0.45rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot) 20%, transparent);
+  }
+
   .row__name {
+    grid-area: name;
     font-family: var(--font-display);
-    font-size: var(--step-1);
+    font-size: var(--step-0);
     font-weight: 500;
     letter-spacing: -0.012em;
   }
 
-  .row__tag {
-    font-size: var(--step--1);
-    color: var(--ink-2);
-    line-height: 1.5;
-    padding-right: var(--s-4);
-  }
-
-  .row__tech,
-  .row__lic {
-    font-size: 0.74rem;
-    color: var(--ink-3);
-    white-space: nowrap;
-    font-family: var(--font-mono);
-  }
-
   .row__arrow {
+    grid-area: arrow;
+    align-self: start;
     color: var(--ink-3);
     transition: transform var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
   }
@@ -343,14 +511,29 @@ const jsonLd = {
     color: var(--accent);
   }
 
+  .row__tag {
+    grid-area: tag;
+    font-size: var(--step--2);
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .row__tech {
+    grid-area: meta;
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Note ---------- */
   .note {
-    padding-block: var(--s-8);
+    padding-block: var(--s-7);
   }
 
   .note__inner {
     max-width: 44rem;
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-3);
   }
 
   .note h2 {
@@ -359,46 +542,42 @@ const jsonLd = {
 
   .note p {
     font-family: var(--font-serif);
-    font-size: var(--step-1);
-    line-height: 1.68;
+    font-size: var(--step-0);
+    line-height: 1.66;
     color: var(--ink-2);
+  }
+
+  @media (max-width: 1000px) {
+    .rows {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 900px) {
     .page-head__meta {
       grid-template-columns: 1fr;
-    }
-    .cat {
-      grid-template-columns: 1fr;
       gap: var(--s-4);
     }
-    .cat__head p {
-      max-width: 42ch;
-    }
-    .row {
-      grid-template-columns: minmax(0, 1fr) auto;
+    .panel__head {
+      grid-template-columns: 1fr;
       grid-template-areas:
-        'name arrow'
-        'tag tag'
-        'tech lic';
-      row-gap: 0.35rem;
-      align-items: center;
+        'title'
+        'body'
+        'count';
     }
-    .row__name {
-      grid-area: name;
+    .panel__count {
+      justify-self: start;
     }
-    .row__arrow {
-      grid-area: arrow;
+  }
+
+  @media (max-width: 560px) {
+    .ctl__opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .row__tag {
-      grid-area: tag;
-      padding-right: 0;
-    }
-    .row__tech {
-      grid-area: tech;
-    }
-    .row__lic {
-      grid-area: lic;
+    .opt__face {
+      width: 100%;
+      justify-content: space-between;
     }
   }
 </style>
