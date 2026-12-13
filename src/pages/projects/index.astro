@@ -13,7 +13,7 @@ const groups = [
   {
     key: 'security',
     title: 'Security',
-    body: 'Reconnaissance that runs in the browser and refuses to invent a result.',
+    body: 'Reconnaissance that runs in the browser, and Tor control that verifies before it reports.',
     disciplines: ['Security'] as Discipline[] | null,
   },
   {
@@ -21,8 +21,7 @@ const groups = [
     title: 'Research',
     body: 'Tools that treat a claim as something to check, with the source kept beside it.',
     disciplines: ['Research'] as Discipline[] | null,
-  },
-  {
+  },  {
     key: 'agents',
     title: 'Agents',
     body: 'Frameworks that give a terminal agent structure, or point it at another provider.',
@@ -199,9 +198,10 @@ const jsonLd = {
       <h2>How this list is kept</h2>
       <p>
         The list is the public repositories under github.com/izynu at the time of writing. This site
-        itself is not counted. Descriptions are taken from each repository's README and its licence
-        file, and each project page records where its facts come from. If a project is archived or
-        removed, its page says so rather than quietly disappearing.
+        itself is not counted, and neither are repositories that are still empty. Descriptions are
+        taken from each repository's README and its licence file, and each project page records
+        where its facts come from. If a project is archived or removed, its page says so rather than
+        quietly disappearing.
       </p>
       <a class="link" href="https://github.com/izynu?tab=repositories" rel="noopener">
         See the repositories on GitHub <Icon name="external" size={13} />

@@ -75,18 +75,18 @@ const breadcrumb = {
             <div class="p-actions" data-enter style="--enter-delay: 4">
               <a class="btn" href={d.repo} rel="noopener">
                 <Icon name="github" size={15} />
-                Repository
+                Repo
               </a>
               {
-                d.docs && (
-                  <a class="btn btn--ghost" href={d.docs} rel="noopener">
-                    Documentation
+                (d.docs || d.demo) && (
+                  <a class="btn btn--ghost" href={d.docs || d.demo} rel="noopener">
+                    Website
                     <Icon name="arrow-up-right" size={14} data-arrow />
                   </a>
                 )
               }
               {
-                d.demo && (
+                d.docs && d.demo && (
                   <a class="btn btn--ghost" href={d.demo} rel="noopener">
                     Live demo
                     <Icon name="arrow-up-right" size={14} data-arrow />
