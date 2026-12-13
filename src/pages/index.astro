@@ -4,6 +4,7 @@ import Icon from '@/components/Icon.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import { featuredProjects, projects } from '@/data/projects';
 import { socials } from '@/data/site';
+import { personSchema, websiteSchema } from '@/data/schema';
 
 const domains = [
   {
@@ -33,6 +34,7 @@ const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 <Layout
   title="Zynu"
   description="Zynu is an ethical hacker and cybersecurity enthusiast in India. He builds open-source security, research and design tools, and studies management through a BBA in Entrepreneurship."
+  jsonLd={[personSchema, websiteSchema]}
 >
   <!-- ============ HERO ============ -->
   <section class="hero">

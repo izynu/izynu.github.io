@@ -6,7 +6,7 @@ import Footer from '@/components/Footer.astro';
 import ThemeInit from '@/components/ThemeInit.astro';
 import NavScripts from '@/components/NavScripts.astro';
 import { ClientRouter } from 'astro:transitions';
-import { site } from '@/data/site';
+import { personSchema } from '@/data/schema';
 
 export interface Props {
   title: string;
@@ -21,40 +21,7 @@ export interface Props {
 const { title, description, image, type = 'website', noindex = false, publishedAt, jsonLd } =
   Astro.props;
 
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${site.url}/#person`,
-  name: site.name,
-  alternateName: site.handle,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  jobTitle: 'Ethical Hacker',
-  description: site.description,
-  knowsAbout: [
-    'Ethical hacking',
-    'Cybersecurity',
-    'Security reconnaissance',
-    'Vulnerability assessment',
-    'Software development',
-    'Open-source software',
-    'Artificial intelligence agents',
-    'Web accessibility',
-    'Design systems',
-    'Entrepreneurship',
-    'Management',
-  ],
-  sameAs: [
-    'https://github.com/izynu',
-    'https://www.linkedin.com/in/zynu/',
-    'https://x.com/iZynu_',
-    'https://www.reddit.com/user/izynu/',
-    'https://www.youtube.com/@izynu',
-    'https://www.facebook.com/iZynu',
-  ],
-};
-
-const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personLd];
+const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [personSchema];
 ---
 
 <Base>
