@@ -31,7 +31,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Active' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 1,
   },
   {
@@ -48,7 +48,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Active' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 2,
   },
   {
@@ -82,7 +82,7 @@ export const projects = [
     version: '1.2.0',
     status: 'Active' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 4,
   },
   {
@@ -99,7 +99,7 @@ export const projects = [
     version: '2.0.0',
     status: 'Stable' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 5,
   },
   {
@@ -116,7 +116,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Stable' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 6,
   },
   {
@@ -133,7 +133,7 @@ export const projects = [
     version: '1.0',
     status: 'Active' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 7,
   },
   {
@@ -150,7 +150,7 @@ export const projects = [
     version: '0.1.0',
     status: 'Early' as ProjectStatus,
     year: '2026',
-    featured: true,
+    featured: false,
     order: 8,
   },
   {
@@ -167,7 +167,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Stable' as ProjectStatus,
     year: '2026',
-    featured: false,
+    featured: true,
     order: 9,
   },
   {
@@ -184,7 +184,7 @@ export const projects = [
     version: '0.1.0',
     status: 'Early' as ProjectStatus,
     year: '2026',
-    featured: false,
+    featured: true,
     order: 10,
   },
   {
@@ -201,7 +201,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Early' as ProjectStatus,
     year: '2026',
-    featured: false,
+    featured: true,
     order: 11,
   },
   {
@@ -235,7 +235,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Early' as ProjectStatus,
     year: '2026',
-    featured: false,
+    featured: true,
     order: 13,
   },
   {
@@ -269,7 +269,7 @@ export const projects = [
     version: '1.0.0',
     status: 'Active' as ProjectStatus,
     year: '2026',
-    featured: false,
+    featured: true,
     order: 15,
   },
   {
